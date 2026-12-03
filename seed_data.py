@@ -56,6 +56,7 @@ def seed_if_empty():
     _update_talenti_seo_parabola()
     _update_descrizioni_corte()
     _add_pagina_prenota()
+    _link_colloquio_blog()
 
 
 # ---------------------------------------------------------------- articoli aggiunti dal codice
@@ -79,7 +80,7 @@ CRISI_BUSSOLA_BODY = """
 
 <p>Il microcosmo della tua esperienza quotidiana e il macrocosmo delle tue aspirazioni profonde tornano finalmente a parlarsi. Non devi decifrare questo linguaggio da solo o da sola.</p>
 
-<p>✨ <strong>Vuoi fare chiarezza e ritrovare il tuo centro?</strong> <a href="/contatti?pratica=Percorso+1%3A1">Scrivimi</a>: il primo incontro orientativo è completamente gratuito.</p>
+<p>✨ <strong>Vuoi fare chiarezza e ritrovare il tuo centro?</strong> <a href="/prenota">Prenota qui</a> il primo incontro orientativo: è completamente gratuito.</p>
 """
 
 CUFFIE_GIUDIZIO_BODY = """
@@ -560,6 +561,25 @@ def _add_pagina_prenota():
             return
         label, title, desc, kw = PAGE_DEFAULTS["prenota"]
         db.session.add(PageSEO(slug="prenota", label=label, title=title, meta_description=desc, keywords=kw))
+        db.session.commit()
+    except Exception:
+        db.session.rollback()
+
+
+# ---------------------------------------------------------------- blog: il link al colloquio gratuito porta alla pagina Prenota
+# Corregge una sola volta gli articoli già pubblicati, solo dove c'è ancora il vecchio link a Contatti.
+COLLOQUIO_LINK_OLD = '<a href="/contatti?pratica=Percorso+1%3A1">Scrivimi</a>: il primo incontro orientativo è completamente gratuito.'
+COLLOQUIO_LINK_NEW = '<a href="/prenota">Prenota qui</a> il primo incontro orientativo: è completamente gratuito.'
+
+
+def _link_colloquio_blog():
+    try:
+        if not _first_time("link_colloquio_blog"):
+            return
+        from models import Post
+        for row in Post.query.all():
+            if row.body_html and COLLOQUIO_LINK_OLD in row.body_html:
+                row.body_html = row.body_html.replace(COLLOQUIO_LINK_OLD, COLLOQUIO_LINK_NEW)
         db.session.commit()
     except Exception:
         db.session.rollback()
