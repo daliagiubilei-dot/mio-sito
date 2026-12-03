@@ -10,7 +10,7 @@
    <div style="max-width:860px">
     <p class="svc-lead">{{ svc.detail }}</p>
     {% if svc.meta %}<p class="meta" style="color:var(--muted);margin:0 0 18px">{{ svc.meta }}</p>{% endif %}
-    <div class="cta">{% if svc.soon %}<span class="btn soon-btn" aria-disabled="true">Prossimamente</span>{% else %}<a class="btn primary" href="{{ url_for('contatti', pratica=svc.interest) }}">{{ svc.cta }}</a>{% endif %}</div>
+    <div class="cta">{% if svc.soon %}<span class="btn soon-btn" aria-disabled="true">Prossimamente</span>{% elif svc.book %}<a class="btn primary" href="{{ url_for('prenota') }}">{{ svc.cta }}</a>{% else %}<a class="btn primary" href="{{ url_for('contatti', pratica=svc.interest) }}">{{ svc.cta }}</a>{% endif %}</div>
     <p style="margin-top:26px;color:var(--muted)">Scopri anche:
       {% for o in others %}<a href="{{ url_for('service', slug=o.slug) }}">{{ o.name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
    </div>

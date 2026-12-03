@@ -55,6 +55,7 @@ def seed_if_empty():
     _update_titolo_talenti()
     _update_talenti_seo_parabola()
     _update_descrizioni_corte()
+    _add_pagina_prenota()
 
 
 # ---------------------------------------------------------------- articoli aggiunti dal codice
@@ -547,6 +548,18 @@ def _update_descrizioni_corte():
             row = PageSEO.query.filter_by(slug=slug).first()
             if row and row.meta_description in ("", old):
                 row.meta_description = new
+        db.session.commit()
+    except Exception:
+        db.session.rollback()
+
+
+# ---------------------------------------------------------------- pagina Prenota: la aggiunge alle «SEO delle pagine» del pannello
+def _add_pagina_prenota():
+    try:
+        if not _first_time("pagina_prenota") or PageSEO.query.filter_by(slug="prenota").first():
+            return
+        label, title, desc, kw = PAGE_DEFAULTS["prenota"]
+        db.session.add(PageSEO(slug="prenota", label=label, title=title, meta_description=desc, keywords=kw))
         db.session.commit()
     except Exception:
         db.session.rollback()

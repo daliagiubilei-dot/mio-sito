@@ -1247,3 +1247,40 @@ a.hero-id:focus-visible{outline:2px solid var(--gold2);outline-offset:4px}
   .tarot-actions .btn{flex:1 1 0;min-width:0;padding:10px 10px;font-size:.88rem;white-space:nowrap}
   .tarot-actions .btn svg{width:16px;height:16px}
 }
+
+/* Prenota: colloquio conoscitivo gratuito */
+.bk{padding-block:24px 72px}
+.bk-wrap{display:grid;gap:20px;max-width:880px}
+.bk-card{border:1px solid var(--line);border-radius:10px;padding:24px clamp(18px,3vw,32px);background:var(--bg2)}
+.bk-card h2,.bk-slots legend{font-size:clamp(1.35rem,2.4vw,1.7rem);display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 16px}
+.bk-n{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--gold);color:var(--gold2);font:600 .95rem var(--body)}
+.bk-svc{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;border-color:var(--gold)}
+.bk-svc h2{margin-bottom:6px}
+.bk-svc p{color:var(--muted)}
+.bk-tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.bk-tags li{font:400 1rem/1 var(--label);letter-spacing:.1em;text-transform:uppercase;color:var(--gold2);border:1px solid var(--line);border-radius:99px;padding:8px 14px}
+.bk-days{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
+.bk-day{display:grid;justify-items:center;gap:2px;padding:12px 6px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);text-decoration:none}
+.bk-day:hover{border-color:var(--gold)}
+.bk-day .dow,.bk-day .mon{font:400 .95rem/1 var(--label);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.bk-day .num{font:400 1.7rem/1.15 var(--display)}
+.bk-day[aria-current="date"]{background:var(--gold);border-color:var(--gold);color:var(--onGold)}
+.bk-day[aria-current="date"] .dow,.bk-day[aria-current="date"] .mon{color:var(--onGold)}
+.bk-slots{border:0;margin:0 0 8px;padding:0;min-width:0}
+.bk-band{font:400 1rem/1 var(--label);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:6px 0 10px}
+.bk-times{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+form.ask .bk-time{position:relative;cursor:pointer;font:600 1rem var(--body);letter-spacing:0;text-transform:none;color:var(--fg)}
+.bk-time input{position:absolute;opacity:0;width:1px;height:1px}
+.bk-time span{display:inline-flex;align-items:center;justify-content:center;min-width:84px;min-height:46px;padding:0 16px;border:1px solid var(--line);border-radius:99px;background:var(--bg)}
+.bk-time:hover span{border-color:var(--gold)}
+.bk-time input:checked + span{background:var(--gold);border-color:var(--gold);color:var(--onGold)}
+.bk-time input:focus-visible + span{outline:2px solid var(--gold2);outline-offset:3px}
+.bk-form > div:not(.ct-2),.bk-form .ct-2 > div{display:grid;gap:4px}
+form.ask label.bk-priv{display:flex;gap:10px;align-items:flex-start;font:400 .9rem/1.45 var(--body);letter-spacing:0;text-transform:none;color:var(--muted)}
+form.ask label.bk-priv input{width:auto;margin-top:3px}
+.bk-go{cursor:pointer;justify-content:center}
+.bk-muted{color:var(--muted)}
+.bk-small{font-size:.9rem}
+.bk-hint{text-align:center}
+.bk-err{border:1px solid #e9a39a;color:var(--fg);background:rgba(233,163,154,.14);border-radius:10px;padding:12px 16px}
+@media (max-width:600px){.bk-form .ct-2{grid-template-columns:1fr}.bk-form .ct-2 > div:empty{display:none}.bk-go{width:100%}}

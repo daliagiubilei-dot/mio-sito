@@ -31,7 +31,8 @@ SERVICES = {
         "intro": "Incontri individuali di riallineamento, comprensione degli schemi personali e riscoperta del proprio centro.",
         "detail": "Un accompagnamento individuale per riconoscere gli schemi che si ripetono e tornare al proprio centro, con pratiche semplici da portare nella vita di ogni giorno.",
         "meta": "",
-        "cta": "Parliamone",
+        "cta": "Prenota il colloquio gratuito",
+        "book": True,                      # il pulsante porta alla pagina Prenota
         "interest": "Percorso 1:1",
     },
     "massaggio-psicosomatico": {

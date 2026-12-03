@@ -11,7 +11,7 @@ from functools import wraps
 from flask import (Blueprint, Response, abort, flash, redirect, render_template, request, session, url_for)
 
 from config import Config
-from models import AeoPhrase, Event, Lead, PageSEO, Post, Setting, Subscriber, Video, VideoSeries, db
+from models import AeoPhrase, BlockedDay, Booking, Event, Lead, PageSEO, Post, Setting, Subscriber, Video, VideoSeries, db
 import seo
 
 admin_bp = Blueprint("admin", __name__, url_prefix="/admin")
@@ -269,6 +269,11 @@ def logout():
 
 
 # ----------------------------------------------------------------------------- cruscotto
+def _upcoming_bookings():
+    import booking
+    return Booking.query.filter(Booking.day >= booking.today_local()).count()
+
+
 @admin_bp.route("/")
 def dashboard():
     pages = PageSEO.query.order_by(PageSEO.id).all()
@@ -284,7 +289,7 @@ def dashboard():
                     [(x.title or "") + " " + (x.excerpt or "") + " " + (x.body_html or "") for x in Post.query.filter_by(published=True).all()]).lower()
     usage = [(k, blob.count(k.lower())) for k in keywords_list()]
     stats = dict(
-        leads=Lead.query.filter_by(handled=False).count(), posts=Post.query.filter_by(published=True).count(),
+        leads=Lead.query.filter_by(handled=False).count(), bookings=_upcoming_bookings(), posts=Post.query.filter_by(published=True).count(),
         videos=Video.query.filter_by(published=True).count(), aeo=len(live), events=Event.query.filter_by(published=True).count())
     return render_template("admin/dashboard.html", stats=stats, seo_issues=seo_issues, no_faq=no_faq,
                            off_words=off_words, usage=usage, npages=len(pages))
@@ -338,6 +343,71 @@ def lead_delete(lid):
     db.session.commit()
     flash("Richiesta eliminata.", "ok")
     return redirect(url_for("admin.leads"))
+
+
+# ----------------------------------------------------------------------------- agenda degli appuntamenti
+@admin_bp.route("/agenda")
+def agenda():
+    import booking
+    from datetime import timedelta
+    today = booking.today_local()
+    start = booking.parse_day(request.args.get("settimana")) or today
+    start = start - timedelta(days=start.weekday())                # sempre dal lunedì
+    days = [start + timedelta(days=i) for i in range(7)]
+    rows = Booking.query.filter(Booking.day >= days[0], Booking.day <= days[-1]).order_by(Booking.day, Booking.time).all()
+    blocked = {b.day for b in BlockedDay.query.filter(BlockedDay.day >= days[0], BlockedDay.day <= days[-1]).all()}
+    cols = []
+    for d in days:
+        mine = [b for b in rows if b.day == d]
+        bands = []
+        for label, a, z, times in booking.fasce(d):
+            items = [b for b in mine if b.time in times]
+            bands.append(dict(label=label, start=a, end=z, bookings=items, free=len(times) - len(items)))
+        cols.append(dict(day=d, title="%s %d %s" % booking.giorno_breve(d), bands=bands, blocked=d in blocked,
+                         past=d < today, today=d == today, closed=not bands))
+    upcoming = Booking.query.filter(Booking.day >= today).order_by(Booking.day, Booking.time).limit(1).first()
+    week_label = "%d %s – %d %s %d" % (days[0].day, booking.MESI[days[0].month - 1], days[-1].day,
+                                       booking.MESI[days[-1].month - 1], days[-1].year)
+    return render_template("admin/agenda.html", cols=cols, week_label=week_label, n=len(rows),
+                           free=sum(b["free"] for c in cols if not c["blocked"] and not c["past"] for b in c["bands"]),
+                           upcoming=upcoming, upcoming_when=(booking.giorno_lungo(upcoming.day) + " alle " + upcoming.time) if upcoming else "",
+                           prev=(days[0] - timedelta(days=7)).isoformat(), next=(days[0] + timedelta(days=7)).isoformat(),
+                           this_week=today.isoformat(), week=days[0].isoformat())
+
+
+@admin_bp.route("/agenda/giorno/<giorno>", methods=["POST"])
+def agenda_block(giorno):
+    import booking
+    d = booking.parse_day(giorno) or abort(404)
+    row = BlockedDay.query.filter_by(day=d).first()
+    if row:
+        db.session.delete(row)
+        flash("%s è di nuovo prenotabile." % booking.giorno_lungo(d).capitalize(), "ok")
+    else:
+        db.session.add(BlockedDay(day=d))
+        n = Booking.query.filter_by(day=d).count()
+        flash("%s chiuso: dal sito non si può più prenotare.%s" % (booking.giorno_lungo(d).capitalize(),
+              " Attenzione: ci sono già %d appuntamenti, restano validi finché non li annulli." % n if n else ""), "ok")
+    db.session.commit()
+    return redirect(url_for("admin.agenda", settimana=request.form.get("settimana") or d.isoformat()))
+
+
+@admin_bp.route("/agenda/<int:bid>/annulla", methods=["POST"])
+def agenda_cancel(bid):
+    import threading
+    from types import SimpleNamespace
+    import mailer
+    b = db.session.get(Booking, bid) or abort(404)
+    copy = SimpleNamespace(day=b.day, time=b.time, name=b.name, email=b.email, phone=b.phone)
+    week = request.form.get("settimana") or b.day.isoformat()
+    db.session.delete(b)
+    db.session.commit()
+    if mailer.is_configured():
+        threading.Thread(target=mailer.send_booking_cancelled, args=(copy, False), daemon=True).start()
+        flash("Appuntamento di %s annullato: le ho mandato un'email per avvisarla." % copy.name, "ok")
+    else:
+        flash("Appuntamento di %s annullato. L'email non è configurata: avvisala tu." % copy.name, "ok")
+    return redirect(url_for("admin.agenda", settimana=week))
 
 
 # ----------------------------------------------------------------------------- iscritti alla newsletter

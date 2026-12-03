@@ -4,6 +4,7 @@
 <h1>Cruscotto</h1>
 <p class="sub">Controlli rapidi su SEO e AEO, e richieste arrivate dal sito.</p>
 <div class="stats">
+  <a class="stat" href="{{ url_for('admin.agenda') }}" style="color:inherit;text-decoration:none"><b>{{ stats.bookings }}</b><span>appuntamenti in arrivo</span></a>
   <div class="stat"><b>{{ stats.leads }}</b><span>richieste da gestire</span></div>
   <div class="stat"><b>{{ stats.aeo }}</b><span>frasi chiave AEO</span></div>
   <div class="stat"><b>{{ stats.posts }}</b><span>articoli pubblicati</span></div>

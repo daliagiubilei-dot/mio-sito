@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-top"><div class="wrap">
+  <p class="label">Prenota</p>
+  {% if done %}
+  <h1>Colloquio annullato</h1>
+  <p class="intro">Ho ricevuto il tuo annullamento. Quando vuoi, puoi scegliere un altro giorno.</p>
+  <div class="cta" style="margin-top:20px"><a class="btn primary" href="{{ url_for('prenota') }}">Scegli un altro orario</a></div>
+  {% elif b %}
+  <h1>Vuoi annullare il colloquio?</h1>
+  <p class="intro">Il tuo colloquio è {{ when }} (ora italiana). Se annulli, l'orario torna libero per altre persone.</p>
+  <form method="post" style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <button class="btn primary" type="submit" style="cursor:pointer">Sì, annulla il colloquio</button>
+    <a class="btn ghost" href="{{ url_for('home') }}">No, lo tengo</a>
+  </form>
+  {% else %}
+  <h1>Prenotazione non trovata</h1>
+  <p class="intro">Questo colloquio è già stato annullato oppure il link non è completo. Puoi prenotarne uno nuovo quando vuoi.</p>
+  <div class="cta" style="margin-top:20px"><a class="btn primary" href="{{ url_for('prenota') }}">Vai alla pagina Prenota</a></div>
+  {% endif %}
+</div></section>
+{% endblock %}

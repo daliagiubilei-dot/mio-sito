@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-top"><div class="wrap">
+  <p class="label">Prenota</p>
+  <h1>Il tuo posto è fissato</h1>
+  <p class="intro">Grazie {{ info.nome }}: il tuo colloquio conoscitivo gratuito è {{ info.quando }} (ora italiana). Ti ho mandato una email di conferma; prima dell'incontro riceverai il link per la videochiamata. Se non la trovi, guarda anche nella cartella spam.</p>
+  <div class="cta" style="margin-top:20px"><a class="btn ghost" href="{{ url_for('home') }}">Torna alla home</a></div>
+</div></section>
+{% endblock %}

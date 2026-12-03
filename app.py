@@ -14,18 +14,20 @@ import validators
 import time
 from collections import defaultdict
 from datetime import date, datetime
+from types import SimpleNamespace
 
 from flask import (Flask, abort, flash, jsonify, make_response, redirect, render_template, request,
                    session, url_for)
 from markupsafe import Markup
 from werkzeug.middleware.proxy_fix import ProxyFix
 
+import booking
 import mailer
 import newsletter
 import seo
 from config import Config, SITE
 from content import ELEMENTS, POLARITIES, POLARITY, FAQ_GROUPS, INTERESTS, SERVICES, SIGN_DEEP, SIGN_MEDIA, SIGNS
-from models import (AeoPhrase, Event, Lead, Post, PageSEO, Setting, Subscriber, Video, VideoSeries, db, static_or_url,
+from models import (AeoPhrase, BlockedDay, Booking, Event, Lead, Post, PageSEO, Setting, Subscriber, Video, VideoSeries, db, static_or_url,
                     upgrade_schema)
 from seed_data import seed_if_empty
 
@@ -428,6 +430,122 @@ def create_app():
             return
         threading.Thread(target=mailer.send_lead_email, args=(lead,), daemon=True).start()
 
+    # ------------------------------------------------------------------ prenotazioni (colloquio gratuito online)
+    def _presi(day):
+        return {b.time for b in Booking.query.filter_by(day=day).all()}
+
+    def _giorno_libero(day):
+        if day not in booking.giorni_prenotabili() or BlockedDay.query.filter_by(day=day).first():
+            return []
+        return booking.orari_liberi(day, _presi(day))
+
+    def _riepilogo():
+        """Testo con gli appuntamenti dei prossimi 7 giorni, da mettere in fondo alle email per Dalia."""
+        from datetime import timedelta
+        oggi = booking.today_local()
+        rows = Booking.query.filter(Booking.day >= oggi, Booking.day <= oggi + timedelta(days=6)) \
+            .order_by(Booking.day, Booking.time).all()
+        lines = ["", "", "———  I tuoi appuntamenti dei prossimi 7 giorni  ———"]
+        if not rows:
+            lines.append("Nessun appuntamento.")
+        last = None
+        for b in rows:
+            if b.day != last:
+                lines += ["", booking.giorno_lungo(b.day).capitalize()]
+                last = b.day
+            lines.append("  %s  %s · %s" % (b.time, b.name, b.phone or b.email))
+        lines += ["", "Totale: %d" % len(rows)]
+        return "\n".join(lines)
+
+    @app.route("/prenota", methods=["GET", "POST"])
+    def prenota():
+        form, error = {}, None
+        if request.method == "POST":
+            form = request.form
+            ip = request.remote_addr or "?"
+            day = booking.parse_day(form.get("giorno"))
+            ora = (form.get("ora") or "").strip()
+            if form.get("website"):                                  # campo trappola per i bot
+                log.warning("Prenotazione scartata come bot (campo trappola compilato)")
+                return redirect(url_for("prenota"))
+            name = form.get("nome", "").strip()
+            email, email_err = validators.check_email(form.get("email", ""))
+            phone = form.get("telefono", "").strip()
+            digits = phone.replace(" ", "").replace(".", "").replace("-", "").replace("/", "")
+            if digits.startswith("00"):
+                digits = "+" + digits[2:]
+            liberi = [t for _, _, _, ts in _giorno_libero(day) for t in ts] if day else []
+            if too_many("book:" + ip, limit=5):
+                error = "Hai fatto troppi tentativi: riprova tra qualche minuto."
+            elif not day or ora not in liberi:
+                error = "Quell'orario non è più disponibile: scegline un altro."
+            elif not (name and form.get("consenso")):
+                error = "Scrivi il tuo nome e acconsenti al trattamento dei dati."
+            elif email_err:
+                error = email_err
+            elif not validators.PHONE_RE.match(digits):
+                error = "Scrivi un numero di telefono completo, così posso contattarti se serve."
+            else:
+                b = Booking(day=day, time=ora, service=booking.SERVIZIO, name=name[:120], email=email[:200],
+                            phone=phone[:40], message=form.get("messaggio", "").strip()[:2000], consent=True,
+                            token=secrets.token_urlsafe(24))
+                db.session.add(b)
+                try:
+                    db.session.commit()
+                except Exception:
+                    db.session.rollback()
+                    error = "Qualcuno ha appena prenotato quell'orario: scegline un altro."
+                else:
+                    log.info("Nuova prenotazione (id %s) per %s %s", b.id, b.day, b.time)
+                    cancel_url = base_url() + url_for("prenota_annulla", token=b.token)
+                    if mailer.is_configured():
+                        copy = SimpleNamespace(day=b.day, time=b.time, service=b.service, name=b.name, email=b.email,
+                                               phone=b.phone, message=b.message)
+                        threading.Thread(target=mailer.send_booking_emails, args=(copy, cancel_url, _riepilogo()),
+                                         daemon=True).start()
+                    else:
+                        log.warning(mailer.status()[1])
+                    session["booked"] = {"quando": booking.giorno_lungo(b.day) + " alle " + b.time, "nome": b.name}
+                    return redirect(url_for("prenota_confermata"))
+        day = booking.parse_day(form.get("giorno") if form else request.args.get("giorno"))
+        days = []
+        for d in booking.giorni_prenotabili():
+            if _giorno_libero(d):
+                dow, num, mon = booking.giorno_breve(d)
+                days.append({"iso": d.isoformat(), "dow": dow, "num": num, "mon": mon, "long": booking.giorno_lungo(d),
+                             "on": d == day})
+        slots = _giorno_libero(day) if day else []
+        return render("prenota.html", "prenota", crumb="Prenota", days=days, slots=slots, form=form, error=error,
+                      day=day.isoformat() if slots else "", day_long=booking.giorno_lungo(day) if slots else "",
+                      picked=(form.get("ora") if form else ""))
+
+    @app.route("/prenota/confermata")
+    def prenota_confermata():
+        info = session.pop("booked", None)
+        if not info:
+            return redirect(url_for("prenota"))
+        meta = meta_for("prenota", title="Prenotazione confermata – Daliamae", robots="noindex",
+                        canonical=base_url() + "/prenota/confermata")
+        return render_template("prenota_ok.html", meta=meta, ld=[], info=info)
+
+    @app.route("/prenota/annulla/<token>", methods=["GET", "POST"])
+    def prenota_annulla(token):
+        b = Booking.query.filter_by(token=token).first()
+        meta = meta_for("prenota", title="Annulla il colloquio – Daliamae", robots="noindex",
+                        canonical=base_url() + "/prenota")
+        done = False
+        if b and request.method == "POST":
+            info = SimpleNamespace(day=b.day, time=b.time, name=b.name, email=b.email, phone=b.phone)
+            db.session.delete(b)
+            db.session.commit()
+            if mailer.is_configured():
+                threading.Thread(target=mailer.send_booking_cancelled, args=(info, True, _riepilogo()),
+                                 daemon=True).start()
+            log.info("Prenotazione annullata dalla persona")
+            done, b = True, None
+        when = (booking.giorno_lungo(b.day) + " alle " + b.time) if b else ""
+        return render_template("prenota_annulla.html", meta=meta, ld=[], b=b, when=when, done=done)
+
     # ------------------------------------------------------------------ file per motori di ricerca e AI
     @app.route("/favicon.ico")
     def favicon():
@@ -443,7 +561,7 @@ def create_app():
     def sitemap():
         urls = [("/", None)]
         for slug in ("la-visione", "chi-sono", "percorsi", "archetipi-astrologici", "eventi", "blog",
-                     "video-social", "domande-frequenti", "contatti"):
+                     "video-social", "domande-frequenti", "contatti", "prenota"):
             urls.append(("/" + slug, None))
         urls += [("/percorsi/" + s, None) for s in SERVICES]
         urls += [("/video-social/" + se.slug, None) for se, n in _series_list()]

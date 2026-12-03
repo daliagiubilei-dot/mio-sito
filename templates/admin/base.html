@@ -18,6 +18,7 @@
   <a href="{{ url_for('admin.listing', key='serie') }}">Serie</a>
   <a href="{{ url_for('admin.listing', key='video') }}">Video</a>
   <a href="{{ url_for('admin.listing', key='eventi') }}">Eventi</a>
+  <a href="{{ url_for('admin.agenda') }}"{% if ep and ep.startswith('admin.agenda') %} class="on"{% endif %}>Agenda</a>
   <a href="{{ url_for('admin.leads') }}">Richieste</a>
   <a href="{{ url_for('admin.subscribers') }}">Newsletter</a>
   <a href="{{ url_for('home') }}" target="_blank" rel="noopener">Vai al sito ↗</a>

@@ -186,6 +186,31 @@ class Subscriber(db.Model):
     created_at = db.Column(db.DateTime, default=_now)
 
 
+class Booking(db.Model):
+    """Appuntamenti prenotati dalla pagina Prenota. Un orario può avere una sola prenotazione."""
+    __tablename__ = "bookings"
+    __table_args__ = (db.UniqueConstraint("day", "time", name="uq_booking_slot"),)
+    id = db.Column(db.Integer, primary_key=True)
+    day = db.Column(db.Date, nullable=False, index=True)
+    time = db.Column(db.String(5), nullable=False)             # "HH:MM", ora italiana
+    service = db.Column(db.String(120), default="")
+    name = db.Column(db.String(120), nullable=False)
+    email = db.Column(db.String(200), nullable=False)
+    phone = db.Column(db.String(40), default="")
+    message = db.Column(db.Text, default="")
+    consent = db.Column(db.Boolean, default=False)
+    token = db.Column(db.String(64), unique=True, nullable=False)   # per annullare dal link nell'email
+    created_at = db.Column(db.DateTime, default=_now)
+
+
+class BlockedDay(db.Model):
+    """Giorni chiusi dal pannello (ferie, impegni): in quei giorni non si può prenotare."""
+    __tablename__ = "blocked_days"
+    id = db.Column(db.Integer, primary_key=True)
+    day = db.Column(db.Date, unique=True, nullable=False)
+    created_at = db.Column(db.DateTime, default=_now)
+
+
 def upgrade_schema():
     """Aggiunge al database le colonne nuove che create_all() non aggiunge alle tabelle già esistenti."""
     from sqlalchemy import inspect, text
