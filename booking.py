@@ -22,7 +22,7 @@ ORARI = {
     2: [_MATTINA],                            # mercoledì: la sera c'è teatro
     3: [_MATTINA, _SERA],                     # giovedì
     4: [_MATTINA, _SERA],                     # venerdì
-    5: [("08:00", "12:00"), ("19:00", "23:00")],   # sabato
+    5: [_MATTINA, ("19:00", "23:00")],        # sabato: mattina dalle 9 (niente 8-9)
     6: [("20:00", "23:00")],                  # domenica: solo la sera
 }
 
