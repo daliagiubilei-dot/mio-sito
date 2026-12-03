@@ -54,6 +54,7 @@ def seed_if_empty():
     _update_massaggio_prossimamente()
     _update_titolo_talenti()
     _update_talenti_seo_parabola()
+    _update_descrizioni_corte()
 
 
 # ---------------------------------------------------------------- articoli aggiunti dal codice
@@ -520,6 +521,32 @@ def _update_talenti_seo_parabola():
             for field, old in (("meta_title", 'Non guardare il dito, destinazione Luna – Daliamae'), ("meta_description", 'Il tuo talento non è tuo: ti è stato affidato. È sacro e va onorato. Una riflessione di crescita personale sulla paura che ci spinge a nasconderci.'), ("keywords", 'talento, non nascondere il tuo talento, crescita personale, crescita spirituale, paura, autenticità, coraggio di essere se stessi, Daliamae')):
                 if getattr(row, field) in ("", old):
                     setattr(row, field, new[field])
+        db.session.commit()
+    except Exception:
+        db.session.rollback()
+
+
+# ---------------------------------------------------------------- descrizioni Google più corte (home e Pratiche e percorsi)
+# Con «prossimamente» superavano i 160 caratteri e il pannello le segnalava come lunghe.
+# Aggiorna una sola volta, solo se nel database c'è ancora il testo lungo.
+DESCRIZIONI_CORTE = [
+    ("home",
+     "Operatrice olistica: oroscopo evolutivo, meditazioni guidate, percorsi di crescita personale e, prossimamente, massaggio psicosomatico per il tuo benessere olistico.",
+     "Operatrice olistica: oroscopo evolutivo, meditazioni guidate e percorsi di crescita personale. Prossimamente anche massaggio psicosomatico."),
+    ("percorsi",
+     "Oroscopo evolutivo, meditazioni guidate, percorsi individuali di crescita personale e, prossimamente, massaggio psicosomatico: quattro strade per tornare al tuo centro.",
+     "Oroscopo evolutivo, meditazioni guidate, percorsi di crescita personale e, prossimamente, massaggio psicosomatico: quattro strade verso il tuo centro."),
+]
+
+
+def _update_descrizioni_corte():
+    try:
+        if not _first_time("descrizioni_corte"):
+            return
+        for slug, old, new in DESCRIZIONI_CORTE:
+            row = PageSEO.query.filter_by(slug=slug).first()
+            if row and row.meta_description in ("", old):
+                row.meta_description = new
         db.session.commit()
     except Exception:
         db.session.rollback()

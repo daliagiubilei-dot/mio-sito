@@ -28,7 +28,7 @@ CORE_KEYWORDS = [
 PAGE_DEFAULTS = {
     "home": ("Home",
         "Dalia Giubilei – Operatrice Olistica | Oroscopo Evolutivo",
-        "Operatrice olistica: oroscopo evolutivo, meditazioni guidate, percorsi di crescita personale e, prossimamente, massaggio psicosomatico per il tuo benessere olistico.",
+        "Operatrice olistica: oroscopo evolutivo, meditazioni guidate e percorsi di crescita personale. Prossimamente anche massaggio psicosomatico.",
         "operatrice olistica, oroscopo evolutivo, meditazione guidata, crescita personale, massaggio psicosomatico, benessere olistico"),
     "la-visione": ("La Visione",
         "La Visione | Percorsi olistici di consapevolezza – Daliamae",
@@ -40,7 +40,7 @@ PAGE_DEFAULTS = {
         "operatrice olistica, Dalia Giubilei, formazione olistica, crescita personale"),
     "percorsi": ("Pratiche & Percorsi",
         "Pratiche e Percorsi | Oroscopo evolutivo e meditazione – Daliamae",
-        "Oroscopo evolutivo, meditazioni guidate, percorsi individuali di crescita personale e, prossimamente, massaggio psicosomatico: quattro strade per tornare al tuo centro.",
+        "Oroscopo evolutivo, meditazioni guidate, percorsi di crescita personale e, prossimamente, massaggio psicosomatico: quattro strade verso il tuo centro.",
         "oroscopo evolutivo, meditazione guidata, percorso di crescita personale, massaggio psicosomatico"),
     "percorsi/oroscopo-evolutivo": ("Pratica: Oroscopo evolutivo",
         "Oroscopo evolutivo | Lettura del tema natale online – Daliamae",
