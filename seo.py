@@ -100,11 +100,18 @@ def ld_organization(site, base_url, keywords):
         "description": "Operatrice olistica ai sensi della Legge 4/2013: oroscopo evolutivo, meditazioni guidate, "
                        "percorsi di crescita personale e, prossimamente, massaggio psicosomatico.",
         "url": base_url + "/", "sameAs": same_as, "worksFor": {"@id": base_url + "/#daliamae"},
+        "image": base_url + "/static/img/dalia-ritratto.jpg",
+        "knowsAbout": ["oroscopo evolutivo", "astrologia evolutiva", "meditazione guidata", "crescita personale"],
     }
     business = {
         "@type": "ProfessionalService", "@id": base_url + "/#daliamae", "name": site["name"], "url": base_url + "/",
         "description": "Percorsi olistici di consapevolezza: oroscopo evolutivo, meditazioni guidate, "
                        "percorsi individuali di crescita personale e, prossimamente, massaggio psicosomatico.",
+        "alternateName": ["DaliAmae", "Daliamae di Dalia Giubilei"],
+        "disambiguatingDescription": "Daliamae è il marchio di Dalia Giubilei, operatrice olistica italiana: "
+                                     "oroscopo evolutivo, meditazione guidata e crescita personale. Sito ufficiale: daliamae.it.",
+        "logo": {"@type": "ImageObject", "url": base_url + "/static/img/logo-daliamae.png"},
+        "image": base_url + "/static/img/og-default.jpg",
         "founder": {"@id": base_url + "/#dalia"}, "telephone": site["phone_intl"], "vatID": "IT" + site["vat"],
         "areaServed": "IT", "inLanguage": "it", "sameAs": same_as,
         "knowsAbout": list(keywords)[:14],
@@ -115,7 +122,8 @@ def ld_organization(site, base_url, keywords):
 
 
 def ld_website(site, base_url):
-    return {"@context": "https://schema.org", "@type": "WebSite", "name": site["name"], "url": base_url + "/",
+    return {"@context": "https://schema.org", "@type": "WebSite", "@id": base_url + "/#website",
+            "name": site["name"], "alternateName": ["Daliamae – Dalia Giubilei", "daliamae.it"], "url": base_url + "/",
             "inLanguage": "it", "publisher": {"@id": base_url + "/#daliamae"}}
 
 
