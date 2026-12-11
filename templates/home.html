@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
 <section class="hero{% if natale_attivo %} natale-on{% endif %}">
+  {% if xmas_deco %}<svg class="xmas-flake f1" viewBox="0 0 100 100" aria-hidden="true"><use href="#xdFlake"/></svg><svg class="xmas-flake f2" viewBox="0 0 100 100" aria-hidden="true"><use href="#xdFlake"/></svg>{% endif %}
   <div class="wrap">
     <div>
       <div class="hero-top">
@@ -14,7 +15,7 @@
         </a>{% endif %}
       </div>
       <div class="h1-wrap">
-        <h1><span class="l1">Smettila di seguire quel vuoto.</span><em>Abitalo.</em></h1>
+        <h1><span class="l1">Smettila di seguire quel vuoto.</span><em>Abitalo.{% if xmas_deco %}<svg class="xmas-doodle-heart" viewBox="0 0 300 60" aria-hidden="true"><use href="#xdHeart"/></svg>{% endif %}</em></h1>
         <a class="btn primary h1-cta" href="{{ url_for('prenota') }}">Primo colloquio gratuito</a>
       </div>
       <p class="lead">Uno spazio protetto dove corpo, anima e cielo si incontrano. Attraverso l'ascolto, la lettura dei simboli e il ritorno alla presenza, ti accompagno a riscoprire la tua autentica unicità.</p>

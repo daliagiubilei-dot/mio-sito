@@ -123,6 +123,8 @@ def create_app():
                 "aeo_first": lambda slug: (faqs_for(slug) or [None])[0],
                 "google_verification": Config.GOOGLE_SITE_VERIFICATION,
                 "natale_attivo": natale_attivo(),
+                # decorazioni natalizie: per ora visibili solo in anteprima (?anteprima=natale)
+                "xmas_deco": natale_attivo() and (request.args.get("anteprima") == "natale" or request.cookies.get("anteprima") == "natale"),
                 "static_exists": lambda path: os.path.isfile(os.path.join(app.static_folder, path))}
 
     # ------------------------------------------------------------------ sicurezza di base
@@ -143,6 +145,11 @@ def create_app():
         if request.path.startswith("/admin"):
             resp.headers["Cache-Control"] = "no-store"
             resp.headers["X-Robots-Tag"] = "noindex, nofollow"
+        a = request.args.get("anteprima")
+        if a == "natale":
+            resp.set_cookie("anteprima", "natale", max_age=7 * 86400, samesite="Lax", secure=request.is_secure)
+        elif a == "no":
+            resp.delete_cookie("anteprima")
         return resp
 
     # ------------------------------------------------------------------ SEO: metadati e dati strutturati

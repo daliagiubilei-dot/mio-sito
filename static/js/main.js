@@ -354,3 +354,28 @@
     });
   }
 })();
+
+// Natale: neve leggera e lenta (si ferma se l'utente preferisce meno movimento)
+(function () {
+  var c = document.getElementById('xmasSnow');
+  if (!c || !c.getContext) return;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var x = c.getContext('2d'), W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), flakes = [];
+  function size() { W = c.clientWidth; H = c.clientHeight; c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  function make(y0) { return { x: Math.random() * W, y: y0 != null ? y0 : Math.random() * H, r: 0.8 + Math.random() * 1.8, v: 0.25 + Math.random() * 0.55, s: Math.random() * 6.28, a: 0.35 + Math.random() * 0.45 }; }
+  size(); window.addEventListener('resize', size);
+  var n = W < 700 ? 14 : 30; for (var i = 0; i < n; i++) flakes.push(make());
+  function draw() {
+    x.clearRect(0, 0, W, H);
+    var light = document.documentElement.dataset.theme === 'light';
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.283);
+      x.fillStyle = light ? 'rgba(170,140,90,' + (f.a * 0.8) + ')' : 'rgba(255,248,232,' + f.a + ')';
+      x.fill();
+      if (!reduce) { f.y += f.v * 0.35; f.s += 0.01; f.x += Math.sin(f.s) * 0.3; if (f.y > H + 4) { flakes[i] = make(-4); } }
+    }
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  draw();
+})();

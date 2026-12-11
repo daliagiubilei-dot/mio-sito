@@ -1289,7 +1289,7 @@ form.ask label.bk-priv input{width:auto;margin-top:3px}
 .xmas-hero{padding:clamp(28px,5vw,64px) 0;background:radial-gradient(ellipse at 70% 40%,#3a2613 0%,#1d140e 60%,#140e0a 100%);color:#f7ecd8}
 .xmas-hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);grid-template-areas:"txt vid" "lead vid";column-gap:48px;row-gap:18px;align-items:end;justify-content:center}
 .xmas-txt{grid-area:txt}.xmas-video{grid-area:vid;align-self:center}.xmas-lead{grid-area:lead;align-self:start}
-@media (max-width:760px){.xmas-hero{padding:18px 0 28px}.xmas-hero-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"txt" "vid" "lead";row-gap:16px}.xmas-txt{gap:10px}.xmas-txt h1{font-size:2.1rem}.xmas-go{justify-self:start}.xmas-video{max-width:340px;justify-self:center;width:100%}}
+@media (max-width:760px){.xmas-hero{padding:56px 0 28px}.xmas-hero-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"txt" "vid" "lead";row-gap:16px}.xmas-txt{gap:10px}.xmas-txt h1{font-size:2.1rem}.xmas-go{justify-self:start}.xmas-video{max-width:340px;justify-self:center;width:100%}}
 .xmas-txt{min-width:0;display:grid;gap:16px;justify-items:start}
 .xmas-txt .label{color:#d9c29a}
 .xmas-txt h1{font-size:clamp(2.4rem,6vw,3.6rem);line-height:1.05;color:#f7ecd8}
@@ -1368,3 +1368,17 @@ form.ask label.bk-priv input{width:auto;margin-top:3px}
 .hero-art .xmas-cap small{display:block;font:600 .95rem var(--body);font-style:normal;color:var(--muted);margin-top:4px}
 .sound-btn .holly{display:block}
 .brush.natale .sound-btn{width:52px;height:52px;right:16px;bottom:16px}
+/* ---------- Natale: stile a mano libera (scritta in corsivo, alberello, fiocchi e cuore disegnati in bianco) ---------- */
+.brand-name.xmas-script{display:flex;flex-direction:column;line-height:.9;font:400 2.2rem/0.9 "Allura",var(--display);color:var(--fg)}
+.brand-name.xmas-script small{font:400 1.7rem/0.9 "Allura",var(--display);color:var(--gold2);margin-top:2px;padding-left:18px}
+.xmas-doodle-tree{width:30px;height:50px;color:var(--fg);margin-left:4px;flex:none;opacity:.95}
+.hero.natale-on{position:relative}
+.xmas-flake{position:absolute;color:var(--fg);pointer-events:none;opacity:.9;z-index:2}
+.xmas-flake.f1{width:46px;height:46px;left:44%;top:47%;transform:rotate(12deg)}
+.xmas-flake.f2{width:34px;height:34px;left:4%;top:63%;transform:rotate(-8deg)}
+.hero.natale-on h1 em{position:relative;width:fit-content}
+.xmas-doodle-heart{position:absolute;left:calc(100% + 14px);top:58%;transform:translateY(-50%);width:min(34vw,300px);height:auto;color:var(--fg);opacity:.95;pointer-events:none}
+@media (min-width:961px){.brand-name.xmas-script{font-size:2.5rem}.brand-name.xmas-script small{font-size:1.9rem}.xmas-doodle-tree{width:34px;height:56px}.xmas-flake.f1{left:auto;right:4%;top:auto;bottom:6%}.xmas-flake.f2{left:44%;top:6%}}
+@media (max-width:700px){.brand-name.xmas-script{font-size:2rem}.brand-name.xmas-script small{font-size:1.55rem}.xmas-doodle-heart{width:58vw;left:calc(100% + 8px)}}
+@media (max-width:420px){.xmas-doodle-tree{width:22px;height:38px;margin-left:0}}
+@media (max-width:359px){.xmas-doodle-tree{display:none}}
