@@ -46,7 +46,7 @@
           <span class="xmas-k">Oroscopo evolutivo digitale</span>
           <span class="xmas-price">50 €</span>
           <span class="xmas-d">Arriva per email: un'immagine della scatola da aprire con un clic e, dentro, il video in cui Dalia spiega il regalo a chi lo riceve.</span>
-          <button type="button" class="xmas-pick">Scelgo questa</button>
+          <button type="button" class="xmas-pick">Vai al pagamento</button>
         </div>
         <div class="xmas-card{% if form.versione == 'fisico' %} sel{% endif %}" data-v="fisico">
           <input type="radio" name="versione" value="fisico" required{% if form.versione == 'fisico' %} checked{% endif %}>
@@ -54,7 +54,7 @@
           <span class="xmas-k">Oroscopo evolutivo fisico</span>
           <span class="xmas-price">80 €</span>
           <span class="xmas-d">La scatola regalo da mettere sotto l'albero, con il portachiavi Daliamae in argento: la chiave con il fiore e il ciondolo del segno.</span>
-          <button type="button" class="xmas-pick">Scelgo questa</button>
+          <button type="button" class="xmas-pick">Vai al pagamento</button>
         </div>
       </div>
       <dialog class="xmas-dlg" id="xmasDlg" aria-labelledby="xmasDlgT"{% if error %} data-open="1"{% endif %}>
@@ -68,7 +68,7 @@
           <div><label for="x-email">Email</label><input id="x-email" name="email" type="email" required maxlength="200" autocomplete="email" value="{{ form.email or '' }}"></div>
         </div>
         <label class="xmas-priv"><input type="checkbox" name="consenso" value="1" required> Acconsento al trattamento dei miei dati per essere ricontattata/o da Dalia.</label>
-        <button class="btn primary" type="submit">Prosegui al pagamento</button>
+        <button class="btn primary" type="submit">Paga ora con Nexi</button>
       </dialog>
     </form>
     <div class="xmas-steps">
@@ -88,7 +88,7 @@
       var on = c === card;
       c.classList.toggle('sel', on);
       c.querySelector('input').checked = on;
-      c.querySelector('.xmas-pick').textContent = on ? '✓ Scelta' : 'Scelgo questa';
+      c.querySelector('.xmas-pick').textContent = on ? '✓ Scelta' : 'Vai al pagamento';
     });
     title.textContent = names[card.dataset.v];
     if (open) {
