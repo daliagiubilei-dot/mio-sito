@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="xmas-hero">
+  <div class="wrap xmas-hero-in">
+    <div class="xmas-txt">
+      <p class="label">Il regalo di Natale di Daliamae</p>
+      <h1>La chiave che aspettavi</h1>
+      <p class="xmas-lead">Prima di incarnarsi, ogni anima sceglie un progetto: talenti, sfide e inclinazioni da scoprire in questa vita. L'oroscopo evolutivo ti aiuta a leggerlo.</p>
+      <div class="xmas-cta">
+        <a class="btn primary" href="#versioni">Scegli il tuo regalo</a>
+        <span class="xmas-prices">Digitale 50 € · Fisico 80 €</span>
+      </div>
+    </div>
+    <figure class="xmas-video">
+      <video id="xmasVideo" src="{{ asset('video/natale-chiave.mp4') }}" poster="{{ asset('video/natale-chiave.jpg') }}" autoplay muted loop playsinline controls preload="metadata" aria-label="Una porta natalizia, una chiave che gira, i segni zodiacali di luce e la scatola regalo con il portachiavi Daliamae"></video>
+    </figure>
+  </div>
+</section>
+
+<section class="block xmas-about">
+  <div class="wrap xmas-2">
+    <div>
+      <h2>Un regalo che parla all'anima</h2>
+      <p>Il tema natale fotografa il cielo del momento in cui sei nato. L'oroscopo evolutivo va oltre: legge il disegno che l'anima ha scelto prima di incarnarsi e le inclinazioni con cui sei venuto al mondo, per ritrovare la tua direzione.</p>
+    </div>
+    <div>
+      <h2>Cosa comprende</h2>
+      <ul>
+        <li><b>Tema natale</b> calcolato sui dati di nascita</li>
+        <li><b>Oroscopo evolutivo</b>: il progetto della tua anima</li>
+        <li><b>Colloquio personale con Dalia</b>, per parlarne insieme</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="block xmas-buy" id="versioni">
+  <div class="wrap">
+    <h2 class="xmas-center">Scegli la versione</h2>
+    {% if error %}<p class="xmas-err" role="alert">{{ error }}</p>{% endif %}
+    <form method="post" action="{{ url_for('natale') }}#versioni" class="xmas-form">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="xmas-cards">
+        <label class="xmas-card">
+          <input type="radio" name="versione" value="digitale" required{% if form.versione == 'digitale' %} checked{% endif %}>
+          <span class="xmas-k">Oroscopo evolutivo digitale</span>
+          <span class="xmas-price">50 €</span>
+          <span class="xmas-d">Arriva per email: un'immagine della scatola da aprire con un clic e, dentro, il video in cui Dalia spiega il regalo a chi lo riceve.</span>
+          <span class="xmas-pick">Scelgo questa</span>
+        </label>
+        <label class="xmas-card">
+          <input type="radio" name="versione" value="fisico" required{% if form.versione == 'fisico' %} checked{% endif %}>
+          <img src="{{ asset('img/natale-portachiavi.jpg') }}" alt="Portachiavi Daliamae in argento: chiave con fiore, scritta Daliamae e ciondolo del segno" loading="lazy" width="1000" height="746">
+          <span class="xmas-k">Oroscopo evolutivo fisico</span>
+          <span class="xmas-price">80 €</span>
+          <span class="xmas-d">La scatola regalo da mettere sotto l'albero, con il portachiavi Daliamae in argento: la chiave con il fiore e il ciondolo del segno.</span>
+          <span class="xmas-pick">Scelgo questa</span>
+        </label>
+      </div>
+      <div class="xmas-fields">
+        <p class="xmas-note">Lascia i tuoi recapiti e prosegui al pagamento sicuro Nexi.</p>
+        <div class="xmas-3">
+          <div><label for="x-nome">Nome</label><input id="x-nome" name="nome" required maxlength="60" autocomplete="given-name" value="{{ form.nome or '' }}"></div>
+          <div><label for="x-cognome">Cognome</label><input id="x-cognome" name="cognome" required maxlength="60" autocomplete="family-name" value="{{ form.cognome or '' }}"></div>
+          <div><label for="x-email">Email</label><input id="x-email" name="email" type="email" required maxlength="200" autocomplete="email" value="{{ form.email or '' }}"></div>
+        </div>
+        <label class="xmas-priv"><input type="checkbox" name="consenso" value="1" required> Acconsento al trattamento dei miei dati per essere ricontattata/o da Dalia.</label>
+        <button class="btn primary" type="submit">Prosegui al pagamento</button>
+      </div>
+    </form>
+    <div class="xmas-steps">
+      <div><b>1. Scegli</b><span>Digitale o fisico, e lasci nome, cognome ed email.</span></div>
+      <div><b>2. Paga con Nexi</b><span>Nella pagina sicura Nexi scegli l'importo. Per il fisico inserisci l'indirizzo di spedizione.</span></div>
+      <div><b>3. Il colloquio</b><span>Dalia ti contatta per fissare il colloquio. Offerta valida fino al {{ fino.day }} gennaio.</span></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

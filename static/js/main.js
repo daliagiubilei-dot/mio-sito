@@ -234,7 +234,9 @@
       document.removeEventListener('pointerdown', onFirstTouch);
       document.removeEventListener('keydown', onFirstTouch);
     };
-    if (!hv.paused || hv.autoplay) {
+    if (hv.dataset.sound === 'button') {          // video di Natale: parte muto, la musica solo dal pulsantino
+      hv.muted = true; showSound();
+    } else if (!hv.paused || hv.autoplay) {
       hv.muted = false;
       hv.play().then(showSound).catch(function () {
         hv.muted = true;

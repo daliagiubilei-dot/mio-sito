@@ -1284,3 +1284,55 @@ form.ask label.bk-priv input{width:auto;margin-top:3px}
 .bk-hint{text-align:center}
 .bk-err{border:1px solid #e9a39a;color:var(--fg);background:rgba(233,163,154,.14);border-radius:10px;padding:12px 16px}
 @media (max-width:600px){.bk-form .ct-2{grid-template-columns:1fr}.bk-form .ct-2 > div:empty{display:none}.bk-go{width:100%}}
+
+/* ---------- Natale: la chiave che aspettavi (pagina /natale e video in home) ---------- */
+.xmas-hero{padding:clamp(28px,5vw,64px) 0;background:radial-gradient(ellipse at 70% 40%,#3a2613 0%,#1d140e 60%,#140e0a 100%);color:#f7ecd8}
+.xmas-hero-in{display:flex;flex-wrap:wrap;gap:40px;align-items:center;justify-content:center}
+.xmas-txt{flex:1 1 380px;min-width:0;display:grid;gap:16px}
+.xmas-txt .label{color:#d9c29a}
+.xmas-txt h1{font-size:clamp(2.4rem,6vw,3.6rem);line-height:1.05;color:#f7ecd8}
+.xmas-lead{font-size:1.1rem;color:#eadcc3;max-width:32rem}
+.xmas-cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.xmas-prices{color:#d9c29a;font-size:.98rem;white-space:nowrap}
+.xmas-video{flex:0 1 360px;min-width:0;margin:0}
+.xmas-video video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:20px;display:block;background:#2a1d14}
+.xmas-about{padding:clamp(36px,5vw,64px) 0}
+.xmas-2{display:flex;flex-wrap:wrap;gap:32px}
+.xmas-2>div{flex:1 1 320px;min-width:0;display:grid;gap:12px;align-content:start}
+.xmas-2 h2{font-size:clamp(1.6rem,3vw,2rem)}
+.xmas-2 p,.xmas-2 li{color:var(--muted)}
+.xmas-2 b{color:var(--fg);font-weight:600}
+.xmas-2 ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.xmas-buy{padding:0 0 clamp(40px,6vw,72px)}
+.xmas-center{text-align:center;font-size:clamp(1.7rem,3.4vw,2.2rem);margin-bottom:22px}
+.xmas-err{color:#e9a39a;text-align:center;margin-bottom:14px}
+.xmas-cards{display:flex;flex-wrap:wrap;gap:22px}
+.xmas-card{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:10px;padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--bg2);cursor:pointer;position:relative}
+.xmas-card input{position:absolute;opacity:0;pointer-events:none}
+.xmas-buy .xmas-card img{width:100%;height:190px;max-height:190px;object-fit:cover;border-radius:12px}
+.xmas-k{font:400 1.15rem/1 var(--label);letter-spacing:.08em;color:var(--muted)}
+.xmas-price{font:400 2.6rem/1 var(--display);white-space:nowrap}
+.xmas-d{color:var(--muted);font-size:.97rem}
+.xmas-pick{margin-top:auto;align-self:flex-start;border:1px solid var(--gold);color:var(--gold2);border-radius:99px;padding:10px 20px;font-weight:600;font-size:.95rem}
+.xmas-card:has(input:checked){border-color:var(--gold2);box-shadow:0 0 0 2px var(--gold2) inset}
+.xmas-card:has(input:checked) .xmas-pick{background:var(--gold);color:var(--onGold)}
+.xmas-card:has(input:checked) .xmas-pick::before{content:"✓ "}
+.xmas-card:has(input:focus-visible){outline:2px solid var(--gold2);outline-offset:3px}
+.xmas-fields{margin:24px auto 0;max-width:720px;display:grid;gap:16px}
+.xmas-note{text-align:center;color:var(--muted)}
+.xmas-3{display:flex;flex-wrap:wrap;gap:14px}
+.xmas-3>div{flex:1 1 190px;min-width:0;display:grid;gap:6px}
+.xmas-3 label{font-weight:600;font-size:.95rem}
+.xmas-3 input{font:16px var(--body);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:46px;width:100%}
+.xmas-priv{display:flex;gap:10px;align-items:flex-start;font-size:.95rem;color:var(--muted)}
+.xmas-priv input{width:20px;height:20px;margin-top:3px;flex:none}
+.xmas-fields .btn{justify-self:center;min-height:50px}
+.xmas-steps{display:flex;flex-wrap:wrap;gap:22px;margin-top:36px;padding-top:24px;border-top:1px solid var(--line);font-size:.95rem;color:var(--muted)}
+.xmas-steps>div{flex:1 1 220px;min-width:0;display:grid;gap:4px}
+.xmas-steps b{color:var(--fg);font-weight:600}
+/* home a Natale: video verticale dentro la pennellata, intero */
+.brush.natale video{object-fit:contain}
+.hero-art .xmas-cap{display:block;margin-top:14px;text-align:center;text-decoration:none;font:italic 400 clamp(1.5rem,2.8vw,2.1rem)/1.25 var(--display);color:var(--gold2)}
+.hero-art .xmas-cap small{display:block;font:600 .95rem var(--body);font-style:normal;color:var(--muted);margin-top:4px}
+.sound-btn .holly{display:block}
+.brush.natale .sound-btn{width:52px;height:52px;right:27%;bottom:7%}

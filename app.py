@@ -31,6 +31,16 @@ from models import (AeoPhrase, BlockedDay, Booking, Event, Lead, Post, PageSEO, 
                     upgrade_schema)
 from seed_data import seed_if_empty
 
+# Campagna di Natale: pagamento con il Pay by Link Plus di Nexi (valido fino al 10 gennaio 2027)
+NATALE_FINO = date(2027, 1, 10)
+NATALE_PAY_URL = "https://xpay.nexigroup.com/hpp/nexi/pbl/1921fe3b-0df8-4bef-98df-043fd070115b_934a6941"
+NATALE_VERSIONI = {"digitale": "Oroscopo evolutivo digitale – 50 €", "fisico": "Oroscopo evolutivo fisico (scatola regalo) – 80 €"}
+
+
+def natale_attivo():
+    return date.today() <= NATALE_FINO
+
+
 log = logging.getLogger("daliamae")
 # I messaggi del sito (email inviate, errori) devono comparire nei log di Railway
 _h = logging.StreamHandler()
@@ -112,6 +122,7 @@ def create_app():
         return {"site": SITE, "csrf_token": csrf_token, "asset": asset, "nl_consent": newsletter.CONSENT_TEXT,
                 "aeo_first": lambda slug: (faqs_for(slug) or [None])[0],
                 "google_verification": Config.GOOGLE_SITE_VERIFICATION,
+                "natale_attivo": natale_attivo(),
                 "static_exists": lambda path: os.path.isfile(os.path.join(app.static_folder, path))}
 
     # ------------------------------------------------------------------ sicurezza di base
@@ -430,6 +441,38 @@ def create_app():
             return
         threading.Thread(target=mailer.send_lead_email, args=(lead,), daemon=True).start()
 
+    # ------------------------------------------------------------------ Natale: la chiave che aspettavi
+    @app.route("/natale", methods=["GET", "POST"])
+    def natale():
+        if not natale_attivo():
+            return redirect(url_for("percorsi"))
+        form, error = {}, None
+        if request.method == "POST":
+            form = request.form
+            ip = request.remote_addr or "?"
+            versione = NATALE_VERSIONI.get(form.get("versione", ""), "")
+            if form.get("website"):                      # campo trappola per i bot
+                return redirect(url_for("natale"))
+            if too_many("natale:" + ip, limit=6):
+                error = "Hai inviato troppe richieste: riprova tra qualche minuto."
+            elif not (form.get("nome", "").strip() and form.get("cognome", "").strip() and form.get("email", "").strip()
+                      and form.get("consenso") and versione):
+                error = "Compila nome, cognome ed email, scegli la versione e acconsenti al trattamento dei dati."
+            elif validators.check_email(form["email"].strip())[1]:
+                error = validators.check_email(form["email"].strip())[1]
+            else:
+                nome = (form["nome"].strip() + " " + form["cognome"].strip())[:120]
+                lead = Lead(name=nome, contact=form["email"].strip().lower()[:200], interest="Natale: " + versione,
+                            message="Ha scelto: %s.\nDopo il modulo è passato/a alla pagina di pagamento Nexi "
+                                    "(controlla su Nexi se il pagamento è andato a buon fine)." % versione,
+                            consent=True)
+                db.session.add(lead)
+                db.session.commit()
+                notify(lead)
+                return redirect(NATALE_PAY_URL)
+        return render("natale.html", "natale", crumb="Regalo di Natale", form=form, error=error,
+                      versioni=NATALE_VERSIONI, fino=NATALE_FINO)
+
     # ------------------------------------------------------------------ prenotazioni (colloquio gratuito online)
     def _presi(day):
         return {b.time for b in Booking.query.filter_by(day=day).all()}
@@ -563,6 +606,8 @@ def create_app():
         for slug in ("la-visione", "chi-sono", "percorsi", "archetipi-astrologici", "eventi", "blog",
                      "video-social", "domande-frequenti", "contatti", "prenota"):
             urls.append(("/" + slug, None))
+        if natale_attivo():
+            urls.append(("/natale", None))
         urls += [("/percorsi/" + s, None) for s in SERVICES]
         urls += [("/video-social/" + se.slug, None) for se, n in _series_list()]
         for p in Post.query.filter_by(published=True).all():
