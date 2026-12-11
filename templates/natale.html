@@ -41,17 +41,15 @@
         <div class="xmas-card{% if form.versione == 'digitale' %} sel{% endif %}" data-v="digitale">
           <input type="radio" name="versione" value="digitale" required{% if form.versione == 'digitale' %} checked{% endif %}>
           <span class="xmas-k">Oroscopo evolutivo digitale</span>
-          <span class="xmas-price">50 €</span>
+          <span class="xmas-row"><span class="xmas-price">50 €</span><button type="button" class="xmas-pick">Vai al pagamento</button></span>
           <span class="xmas-d">Arriva per email: un'immagine della scatola da aprire con un clic e, dentro, il video in cui Dalia spiega il regalo a chi lo riceve.</span>
-          <button type="button" class="xmas-pick">Vai al pagamento</button>
         </div>
         <div class="xmas-card{% if form.versione == 'fisico' %} sel{% endif %}" data-v="fisico">
           <input type="radio" name="versione" value="fisico" required{% if form.versione == 'fisico' %} checked{% endif %}>
           <video class="xmas-kc" src="{{ asset('video/natale-portachiavi.mp4') }}" poster="{{ asset('video/natale-portachiavi.jpg') }}" autoplay muted loop playsinline preload="metadata" aria-label="La chiave che esce dalla scatola regalo e diventa il portachiavi Daliamae in argento"></video>
           <span class="xmas-k">Oroscopo evolutivo fisico</span>
-          <span class="xmas-price">80 €</span>
+          <span class="xmas-row"><span class="xmas-price">80 €</span><button type="button" class="xmas-pick">Vai al pagamento</button></span>
           <span class="xmas-d">La scatola regalo da mettere sotto l'albero, con il portachiavi Daliamae in argento: la chiave con il fiore e il ciondolo del segno.</span>
-          <button type="button" class="xmas-pick">Vai al pagamento</button>
         </div>
       </div>
       <dialog class="xmas-dlg" id="xmasDlg" aria-labelledby="xmasDlgT"{% if error %} data-open="1"{% endif %}>
@@ -85,8 +83,7 @@
       var on = c === card;
       c.classList.toggle('sel', on);
       c.querySelector('input').checked = on;
-      c.querySelector('.xmas-pick').textContent = on ? '✓ Scelta' : 'Vai al pagamento';
-    });
+          });
     title.textContent = names[card.dataset.v];
     if (open) {
       if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');

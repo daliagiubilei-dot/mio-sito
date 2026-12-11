@@ -1308,16 +1308,17 @@ form.ask label.bk-priv input{width:auto;margin-top:3px}
 .xmas-buy{padding:0 0 clamp(40px,6vw,72px)}
 .xmas-center{text-align:center;font-size:clamp(1.7rem,3.4vw,2.2rem);margin-bottom:22px}
 .xmas-err{color:#e9a39a;text-align:center;margin-bottom:14px}
-.xmas-cards{display:flex;flex-wrap:wrap;gap:22px}
-.xmas-card{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:10px;padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--bg2);cursor:pointer;position:relative}
+.xmas-cards{display:flex;flex-wrap:wrap;gap:14px}
+.xmas-card{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:8px;padding:18px 20px;border:1px solid var(--line);border-radius:18px;background:var(--bg2);cursor:pointer;position:relative}
 .xmas-card input{position:absolute;opacity:0;pointer-events:none}
-.xmas-buy .xmas-card .xmas-kc{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;display:block;background:#2a1d14}
+.xmas-buy .xmas-card .xmas-kc{width:100%;height:210px;object-position:50% 28%;object-fit:cover;border-radius:12px;display:block;background:#2a1d14}
 .xmas-k{font:400 1.15rem/1 var(--label);letter-spacing:.08em;color:var(--muted)}
-.xmas-price{font:400 2.6rem/1 var(--display);white-space:nowrap}
-.xmas-d{color:var(--muted);font-size:.97rem}
-.xmas-pick{margin-top:auto;align-self:flex-start;border:1px solid var(--gold);background:transparent;color:var(--gold2);border-radius:99px;padding:12px 22px;min-height:46px;font:600 .98rem var(--body);cursor:pointer}
+.xmas-price{font:400 2.4rem/1 var(--display);white-space:nowrap}
+.xmas-d{color:var(--muted);font-size:.93rem;line-height:1.5}
+.xmas-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px}
+.xmas-pick{border:1px solid var(--gold);background:var(--gold);color:var(--onGold);border-radius:99px;padding:12px 22px;min-height:46px;font:600 .98rem var(--body);cursor:pointer}
 .xmas-card.sel{border-color:var(--gold2);box-shadow:0 0 0 2px var(--gold2) inset}
-.xmas-card.sel .xmas-pick{background:var(--gold);color:var(--onGold)}
+
 
 .xmas-dlg{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid var(--gold);border-radius:20px;background:var(--bg);color:var(--fg);padding:28px 22px 24px;box-sizing:border-box}
 .xmas-dlg[open]{display:grid;gap:16px}
