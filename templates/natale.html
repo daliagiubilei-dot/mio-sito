@@ -37,28 +37,30 @@
 <section class="block xmas-buy" id="versioni">
   <div class="wrap">
     <h2 class="xmas-center">Scegli la versione</h2>
-    {% if error %}<p class="xmas-err" role="alert">{{ error }}</p>{% endif %}
     <form method="post" action="{{ url_for('natale') }}#versioni" class="xmas-form">
       <input type="hidden" name="csrf" value="{{ csrf_token() }}">
       <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="xmas-cards">
-        <label class="xmas-card">
+        <div class="xmas-card{% if form.versione == 'digitale' %} sel{% endif %}" data-v="digitale">
           <input type="radio" name="versione" value="digitale" required{% if form.versione == 'digitale' %} checked{% endif %}>
           <span class="xmas-k">Oroscopo evolutivo digitale</span>
           <span class="xmas-price">50 €</span>
           <span class="xmas-d">Arriva per email: un'immagine della scatola da aprire con un clic e, dentro, il video in cui Dalia spiega il regalo a chi lo riceve.</span>
-          <span class="xmas-pick">Scelgo questa</span>
-        </label>
-        <label class="xmas-card">
+          <button type="button" class="xmas-pick">Scelgo questa</button>
+        </div>
+        <div class="xmas-card{% if form.versione == 'fisico' %} sel{% endif %}" data-v="fisico">
           <input type="radio" name="versione" value="fisico" required{% if form.versione == 'fisico' %} checked{% endif %}>
           <img src="{{ asset('img/natale-portachiavi.jpg') }}" alt="Portachiavi Daliamae in argento: chiave con fiore, scritta Daliamae e ciondolo del segno" loading="lazy" width="1000" height="746">
           <span class="xmas-k">Oroscopo evolutivo fisico</span>
           <span class="xmas-price">80 €</span>
           <span class="xmas-d">La scatola regalo da mettere sotto l'albero, con il portachiavi Daliamae in argento: la chiave con il fiore e il ciondolo del segno.</span>
-          <span class="xmas-pick">Scelgo questa</span>
-        </label>
+          <button type="button" class="xmas-pick">Scelgo questa</button>
+        </div>
       </div>
-      <div class="xmas-fields">
+      <dialog class="xmas-dlg" id="xmasDlg" aria-labelledby="xmasDlgT"{% if error %} data-open="1"{% endif %}>
+        <button type="button" class="xmas-x" id="xmasClose" aria-label="Chiudi">×</button>
+        <h3 id="xmasDlgT">{% if form.versione == 'fisico' %}Oroscopo evolutivo fisico – 80 €{% else %}Oroscopo evolutivo digitale – 50 €{% endif %}</h3>
+        {% if error %}<p class="xmas-err" role="alert">{{ error }}</p>{% endif %}
         <p class="xmas-note">Lascia i tuoi recapiti e prosegui al pagamento sicuro Nexi.</p>
         <div class="xmas-3">
           <div><label for="x-nome">Nome</label><input id="x-nome" name="nome" required maxlength="60" autocomplete="given-name" value="{{ form.nome or '' }}"></div>
@@ -67,7 +69,7 @@
         </div>
         <label class="xmas-priv"><input type="checkbox" name="consenso" value="1" required> Acconsento al trattamento dei miei dati per essere ricontattata/o da Dalia.</label>
         <button class="btn primary" type="submit">Prosegui al pagamento</button>
-      </div>
+      </dialog>
     </form>
     <div class="xmas-steps">
       <div><b>1. Scegli</b><span>Digitale o fisico, e lasci nome, cognome ed email.</span></div>
@@ -76,4 +78,31 @@
     </div>
   </div>
 </section>
+<script>
+(function () {
+  var cards = document.querySelectorAll('.xmas-card'), dlg = document.getElementById('xmasDlg');
+  var title = document.getElementById('xmasDlgT');
+  var names = { digitale: 'Oroscopo evolutivo digitale – 50 €', fisico: 'Oroscopo evolutivo fisico – 80 €' };
+  function pick(card, open) {
+    cards.forEach(function (c) {
+      var on = c === card;
+      c.classList.toggle('sel', on);
+      c.querySelector('input').checked = on;
+      c.querySelector('.xmas-pick').textContent = on ? '✓ Scelta' : 'Scelgo questa';
+    });
+    title.textContent = names[card.dataset.v];
+    if (open) {
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+      var n = document.getElementById('x-nome'); if (n && !n.value) setTimeout(function () { n.focus(); }, 60);
+    }
+  }
+  cards.forEach(function (c) {
+    c.addEventListener('click', function () { pick(c, true); });
+    if (c.classList.contains('sel')) pick(c, false);
+  });
+  document.getElementById('xmasClose').addEventListener('click', function () { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg && dlg.close) dlg.close(); });
+  if (dlg.dataset.open && dlg.showModal) dlg.showModal();
+})();
+</script>
 {% endblock %}

@@ -1313,12 +1313,15 @@ form.ask label.bk-priv input{width:auto;margin-top:3px}
 .xmas-k{font:400 1.15rem/1 var(--label);letter-spacing:.08em;color:var(--muted)}
 .xmas-price{font:400 2.6rem/1 var(--display);white-space:nowrap}
 .xmas-d{color:var(--muted);font-size:.97rem}
-.xmas-pick{margin-top:auto;align-self:flex-start;border:1px solid var(--gold);color:var(--gold2);border-radius:99px;padding:10px 20px;font-weight:600;font-size:.95rem}
-.xmas-card:has(input:checked){border-color:var(--gold2);box-shadow:0 0 0 2px var(--gold2) inset}
-.xmas-card:has(input:checked) .xmas-pick{background:var(--gold);color:var(--onGold)}
-.xmas-card:has(input:checked) .xmas-pick::before{content:"✓ "}
-.xmas-card:has(input:focus-visible){outline:2px solid var(--gold2);outline-offset:3px}
-.xmas-fields{margin:24px auto 0;max-width:720px;display:grid;gap:16px}
+.xmas-pick{margin-top:auto;align-self:flex-start;border:1px solid var(--gold);background:transparent;color:var(--gold2);border-radius:99px;padding:12px 22px;min-height:46px;font:600 .98rem var(--body);cursor:pointer}
+.xmas-card.sel{border-color:var(--gold2);box-shadow:0 0 0 2px var(--gold2) inset}
+.xmas-card.sel .xmas-pick{background:var(--gold);color:var(--onGold)}
+
+.xmas-dlg{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid var(--gold);border-radius:20px;background:var(--bg);color:var(--fg);padding:28px 22px 24px;box-sizing:border-box}
+.xmas-dlg[open]{display:grid;gap:16px}
+.xmas-dlg::backdrop{background:rgba(10,8,5,.7)}
+.xmas-dlg h3{font-size:1.5rem;padding-right:36px}
+.xmas-x{position:absolute;top:10px;right:12px;width:44px;height:44px;border:0;background:none;color:var(--muted);font-size:1.9rem;line-height:1;cursor:pointer}
 .xmas-note{text-align:center;color:var(--muted)}
 .xmas-3{display:flex;flex-wrap:wrap;gap:14px}
 .xmas-3>div{flex:1 1 190px;min-width:0;display:grid;gap:6px}
@@ -1326,7 +1329,7 @@ form.ask label.bk-priv input{width:auto;margin-top:3px}
 .xmas-3 input{font:16px var(--body);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:46px;width:100%}
 .xmas-priv{display:flex;gap:10px;align-items:flex-start;font-size:.95rem;color:var(--muted)}
 .xmas-priv input{width:20px;height:20px;margin-top:3px;flex:none}
-.xmas-fields .btn{justify-self:center;min-height:50px}
+.xmas-dlg .btn{justify-self:center;min-height:50px;cursor:pointer}
 .xmas-steps{display:flex;flex-wrap:wrap;gap:22px;margin-top:36px;padding-top:24px;border-top:1px solid var(--line);font-size:.95rem;color:var(--muted)}
 .xmas-steps>div{flex:1 1 220px;min-width:0;display:grid;gap:4px}
 .xmas-steps b{color:var(--fg);font-weight:600}
