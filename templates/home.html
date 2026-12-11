@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block content %}
-<section class="hero">
+<section class="hero{% if natale_attivo %} natale-on{% endif %}">
   <div class="wrap">
     <div>
       <div class="hero-top">
@@ -34,7 +34,13 @@
         <video id="heroVideo" src="{{ url_for('static', filename='video/hero-goccia.mp4') }}" poster="{{ url_for('static', filename='img/hero-poster.jpg') }}" autoplay muted loop playsinline preload="auto" aria-label="Una goccia d'oro luminosa cade nell'acqua e crea onde dorate"></video>{% endif %}
         <button type="button" id="soundToggle" class="sound-btn" aria-pressed="false" aria-label="Attiva l'audio"><svg class="ic-off" viewBox="0 0 48 48" aria-hidden="true"><path class="o" d="M8 19h7l10-8v26l-10-8H8z"/><path class="o l" d="M32 19l10 10M42 19L32 29"/><path class="w" d="M8 19h7l10-8v26l-10-8H8z"/><path class="w l" d="M32 19l10 10M42 19L32 29"/></svg><svg class="ic-on" viewBox="0 0 48 48" aria-hidden="true"><path class="o" d="M8 19h7l10-8v26l-10-8H8z"/><path class="o l" d="M31 18a8 8 0 0 1 0 12M35 13a15 15 0 0 1 0 22"/><path class="w" d="M8 19h7l10-8v26l-10-8H8z"/><path class="w l" d="M31 18a8 8 0 0 1 0 12M35 13a15 15 0 0 1 0 22"/></svg>{% if natale_attivo %}<svg class="holly" viewBox="0 0 48 48" aria-hidden="true" style="position:absolute;inset:-14px -10px auto auto;width:30px;height:30px"><path d="M14 18c4-6 12-6 14-1-5 0-8 3-9 7-1-4-3-6-5-6z" fill="#3f7a3a"/><path d="M26 17c5-4 12-2 12 3-4-2-8-1-10 2 0-2-1-4-2-5z" fill="#2f6a2e"/><circle cx="24" cy="21" r="4" fill="#c0262d"/><circle cx="30" cy="23" r="3.4" fill="#d6363b"/></svg>{% endif %}</button>
       </div>
-      {% if natale_attivo %}<figcaption><a class="xmas-cap" href="{{ url_for('natale') }}">La chiave che aspettavi<small>Il regalo di Natale: scopri l'oroscopo evolutivo da regalare →</small></a></figcaption>
+      {% if natale_attivo %}<figcaption class="xmas-home">
+        <p class="xmas-home-k">Il regalo di Natale di Daliamae</p>
+        <p class="xmas-home-t">La chiave che aspettavi</p>
+        <p class="xmas-home-d">Regala l'oroscopo evolutivo: il progetto dell'anima, scritto nelle sue stelle.</p>
+        <a class="btn primary xmas-buy-btn" href="{{ url_for('natale') }}#versioni">Acquista il regalo</a>
+        <span class="xmas-home-p">Digitale 50 € · Fisico con scatola regalo 80 €</span>
+      </figcaption>
       {% else %}<figcaption class="scroll-cap"><svg class="cue" viewBox="0 0 24 32" aria-hidden="true"><path d="M5 6l7 7 7-7M5 17l7 7 7-7"/></svg><span>Ti do il <b>benvenuto</b> in Daliamae</span><svg class="cue" viewBox="0 0 24 32" aria-hidden="true"><path d="M5 6l7 7 7-7M5 17l7 7 7-7"/></svg></figcaption>{% endif %}
     </figure>
   </div>

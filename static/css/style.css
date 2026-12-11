@@ -1334,8 +1334,34 @@ form.ask label.bk-priv input{width:auto;margin-top:3px}
 .xmas-steps>div{flex:1 1 220px;min-width:0;display:grid;gap:4px}
 .xmas-steps b{color:var(--fg);font-weight:600}
 /* home a Natale: video verticale dentro la pennellata, intero */
-.brush.natale video{object-fit:contain}
+.brush.natale{-webkit-mask:none;mask:none;aspect-ratio:4/5;border-radius:22px;overflow:hidden;max-width:min(400px,52vh);margin-inline:auto;box-shadow:0 18px 40px rgba(20,12,6,.35)}
+.brush.natale video{object-fit:cover;object-position:50% 62%}
+.hero-art figcaption.xmas-home{display:grid;justify-items:center;gap:8px;margin-top:18px;font:inherit;color:var(--fg)}
+.xmas-home-k{font:400 1rem/1 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.xmas-home-t{font:400 clamp(1.9rem,4vw,2.5rem)/1.1 var(--display);color:var(--fg)}
+.xmas-home-d{color:var(--muted);max-width:28em;font-size:1rem}
+.xmas-buy-btn{font-size:1.08rem;padding:15px 34px;margin-top:6px}
+.xmas-home-p{color:var(--muted);font-size:.92rem}
+@media (max-width:960px){
+  .hero.natale-on .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:14px;grid-template-areas:"id art" "deck art" "col art" "h1 h1" "lead lead" "cta cta";grid-template-rows:auto auto 1fr}
+  .hero.natale-on .wrap>div:first-child,.hero.natale-on .hero-top{display:contents}
+  .hero.natale-on .hero-id{grid-area:id;align-self:start}
+  .hero.natale-on .hero-art{grid-area:art;margin:0 0 14px;align-self:start}
+  .hero.natale-on .mini-deck{grid-area:deck;justify-self:center;align-self:start;margin-top:4px;transform:scale(.82);transform-origin:top center}
+  .hero.natale-on .h1-wrap{display:contents}.hero.natale-on .h1-wrap h1{grid-area:h1;margin-top:6px}
+  .hero.natale-on .h1-cta{grid-area:col;position:static;justify-self:center;align-self:start;font-size:.85rem;padding:9px 14px;margin:2px 0 0;white-space:nowrap}
+.hero.natale-on p.lead{grid-area:lead}.hero.natale-on .cta{grid-area:cta}
+  .hero.natale-on .scroll-sword{display:none}
+  .hero.natale-on .brush.natale{aspect-ratio:9/16;max-width:none;width:100%;border-radius:18px}
+  .hero.natale-on .brush.natale video{object-position:50% 50%}
+  .hero.natale-on .brush.natale .sound-btn{width:40px;height:40px;right:8px;bottom:8px}
+  .hero.natale-on .hero-art figcaption.xmas-home{margin-top:10px;gap:6px}
+  .hero.natale-on .xmas-home-k,.hero.natale-on .xmas-home-d{display:none}
+  .hero.natale-on .xmas-home-t{font-size:1.25rem;text-align:center}
+  .hero.natale-on .xmas-buy-btn{font-size:.95rem;padding:11px 18px;margin-top:2px}
+  .hero.natale-on .xmas-home-p{font-size:.78rem;text-align:center;line-height:1.35}
+}
 .hero-art .xmas-cap{display:block;margin-top:14px;text-align:center;text-decoration:none;font:italic 400 clamp(1.5rem,2.8vw,2.1rem)/1.25 var(--display);color:var(--gold2)}
 .hero-art .xmas-cap small{display:block;font:600 .95rem var(--body);font-style:normal;color:var(--muted);margin-top:4px}
 .sound-btn .holly{display:block}
-.brush.natale .sound-btn{width:52px;height:52px;right:27%;bottom:7%}
+.brush.natale .sound-btn{width:52px;height:52px;right:16px;bottom:16px}
