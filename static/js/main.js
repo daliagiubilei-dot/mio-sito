@@ -9,7 +9,7 @@
       var r = document.documentElement;
       var cur = r.dataset.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
       r.dataset.theme = cur === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem('dm-theme', r.dataset.theme); } catch (e) {}
+      try { localStorage.setItem('dm-theme2', r.dataset.theme); } catch (e) {}
     });
   }
 
