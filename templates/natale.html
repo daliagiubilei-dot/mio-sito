@@ -50,7 +50,7 @@
         </div>
         <div class="xmas-card{% if form.versione == 'fisico' %} sel{% endif %}" data-v="fisico">
           <input type="radio" name="versione" value="fisico" required{% if form.versione == 'fisico' %} checked{% endif %}>
-          <img src="{{ asset('img/natale-portachiavi.jpg') }}" alt="Portachiavi Daliamae in argento: chiave con fiore, scritta Daliamae e ciondolo del segno" loading="lazy" width="1000" height="746">
+          <video class="xmas-kc" src="{{ asset('video/natale-portachiavi.mp4') }}" poster="{{ asset('video/natale-portachiavi.jpg') }}" autoplay muted loop playsinline preload="metadata" aria-label="La chiave che esce dalla scatola regalo e diventa il portachiavi Daliamae in argento"></video>
           <span class="xmas-k">Oroscopo evolutivo fisico</span>
           <span class="xmas-price">80 €</span>
           <span class="xmas-d">La scatola regalo da mettere sotto l'albero, con il portachiavi Daliamae in argento: la chiave con il fiore e il ciondolo del segno.</span>
