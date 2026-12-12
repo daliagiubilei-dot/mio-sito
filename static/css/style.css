@@ -1289,7 +1289,7 @@ form.ask label.bk-priv input{width:auto;margin-top:3px}
 .xmas-hero{padding:clamp(28px,5vw,64px) 0;background:radial-gradient(ellipse at 70% 40%,#3a2613 0%,#1d140e 60%,#140e0a 100%);color:#f7ecd8}
 .xmas-hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);grid-template-areas:"txt vid" "lead vid";column-gap:48px;row-gap:18px;align-items:end;justify-content:center}
 .xmas-txt{grid-area:txt}.xmas-video{grid-area:vid;align-self:center}.xmas-lead{grid-area:lead;align-self:start}
-@media (max-width:760px){.xmas-hero{padding:56px 0 28px}.xmas-hero-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"txt" "vid" "lead";row-gap:16px}.xmas-txt{gap:10px}.xmas-txt h1{font-size:2.1rem}.xmas-go{justify-self:start}.xmas-video{max-width:340px;justify-self:center;width:100%}}
+@media (max-width:760px){.xmas-hero{padding:14px 0 24px}.xmas-hero-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"txt" "vid" "lead";row-gap:16px}.xmas-txt{gap:8px}.xmas-txt h1{font-size:2rem}.xmas-go{justify-self:start}.xmas-video{max-width:340px;justify-self:center;width:100%}}
 .xmas-txt{min-width:0;display:grid;gap:16px;justify-items:start}
 .xmas-txt .label{color:#d9c29a}
 .xmas-txt h1{font-size:clamp(2.4rem,6vw,3.6rem);line-height:1.05;color:#f7ecd8}
