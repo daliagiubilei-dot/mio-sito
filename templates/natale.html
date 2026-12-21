@@ -4,7 +4,12 @@
   <div class="wrap xmas-hero-in">
     <div class="xmas-txt">
       <h1>La chiave che aspettavi</h1>
-      <a class="btn primary xmas-go" href="#versioni">Regala ora</a>
+      <p class="xmas-sub">Il regalo di Natale che parla all'anima: tema natale, oroscopo evolutivo e un colloquio con Dalia.</p>
+      <div class="xmas-quick">
+        <button type="button" class="xmas-qb" data-v="digitale"><span class="xmas-qk">Digitale</span><span class="xmas-qp">50 €</span><span class="xmas-qd">arriva subito per email</span><span class="xmas-qgo">Regala ora</span></button>
+        <button type="button" class="xmas-qb" data-v="fisico"><span class="xmas-qk">Scatola regalo</span><span class="xmas-qp">80 €</span><span class="xmas-qd">con portachiavi in argento + subito il digitale</span><span class="xmas-qgo">Regala ora</span></button>
+      </div>
+      <p class="xmas-safe">Pagamento sicuro Nexi · offerta fino al {{ fino.day }} gennaio</p>
     </div>
     <figure class="xmas-video">
       <video id="xmasVideo" src="{{ asset('video/natale-chiave.mp4') }}" poster="{{ asset('video/natale-chiave.jpg') }}" autoplay muted loop playsinline controls preload="metadata" aria-label="Una porta natalizia, una chiave che gira, i segni zodiacali di luce e la scatola regalo con il portachiavi Daliamae"></video>
@@ -57,8 +62,7 @@
         {% if error %}<p class="xmas-err" role="alert">{{ error }}</p>{% endif %}
         <p class="xmas-note">Lascia i tuoi recapiti e prosegui al pagamento sicuro Nexi.</p>
         <div class="xmas-3">
-          <div><label for="x-nome">Nome</label><input id="x-nome" name="nome" required maxlength="60" autocomplete="given-name" value="{{ form.nome or '' }}"></div>
-          <div><label for="x-cognome">Cognome</label><input id="x-cognome" name="cognome" required maxlength="60" autocomplete="family-name" value="{{ form.cognome or '' }}"></div>
+          <div><label for="x-nome">Nome e cognome</label><input id="x-nome" name="nome" required maxlength="120" autocomplete="name" value="{{ form.nome or '' }}"></div>
           <div><label for="x-email">Email</label><input id="x-email" name="email" type="email" required maxlength="200" autocomplete="email" value="{{ form.email or '' }}"></div>
         </div>
         <label class="xmas-priv"><input type="checkbox" name="consenso" value="1" required> Acconsento al trattamento dei miei dati per essere ricontattata/o da Dalia.</label>
@@ -66,7 +70,7 @@
       </dialog>
     </form>
     <div class="xmas-steps">
-      <div><b>1. Scegli</b><span>Digitale o fisico, e lasci nome, cognome ed email.</span></div>
+      <div><b>1. Scegli</b><span>Digitale o scatola regalo, e lasci nome ed email.</span></div>
       <div><b>2. Paga con Nexi</b><span>Nella pagina sicura Nexi scegli l'importo. Per il fisico inserisci l'indirizzo di spedizione.</span></div>
       <div><b>3. Il colloquio</b><span>Dentro il regalo chi lo riceve trova come registrarsi e fissare il colloquio con Dalia. Offerta valida fino al {{ fino.day }} gennaio.</span></div>
     </div>
@@ -92,6 +96,9 @@
   cards.forEach(function (c) {
     c.addEventListener('click', function () { pick(c, true); });
     if (c.classList.contains('sel')) pick(c, false);
+  });
+  document.querySelectorAll('.xmas-qb').forEach(function (b) {
+    b.addEventListener('click', function () { pick(document.querySelector('.xmas-card[data-v="' + b.dataset.v + '"]'), true); });
   });
   document.getElementById('xmasClose').addEventListener('click', function () { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); });
   dlg.addEventListener('click', function (e) { if (e.target === dlg && dlg.close) dlg.close(); });

@@ -462,13 +462,13 @@ def create_app():
                 return redirect(url_for("natale"))
             if too_many("natale:" + ip, limit=6):
                 error = "Hai inviato troppe richieste: riprova tra qualche minuto."
-            elif not (form.get("nome", "").strip() and form.get("cognome", "").strip() and form.get("email", "").strip()
+            elif not (form.get("nome", "").strip() and form.get("email", "").strip()
                       and form.get("consenso") and versione):
-                error = "Compila nome, cognome ed email, scegli la versione e acconsenti al trattamento dei dati."
+                error = "Compila nome ed email, scegli la versione e acconsenti al trattamento dei dati."
             elif validators.check_email(form["email"].strip())[1]:
                 error = validators.check_email(form["email"].strip())[1]
             else:
-                nome = (form["nome"].strip() + " " + form["cognome"].strip())[:120]
+                nome = (form["nome"].strip() + " " + form.get("cognome", "").strip()).strip()[:120]
                 lead = Lead(name=nome, contact=form["email"].strip().lower()[:200], interest="Natale: " + versione,
                             message="Ha scelto: %s.\nDopo il modulo è passato/a alla pagina di pagamento Nexi "
                                     "(controlla su Nexi se il pagamento è andato a buon fine)." % versione,
