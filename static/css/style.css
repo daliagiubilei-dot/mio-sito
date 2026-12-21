@@ -1330,6 +1330,7 @@ form.ask label.bk-priv input{width:auto;margin-top:3px}
 
 .xmas-dlg{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid var(--gold);border-radius:20px;background:var(--bg);color:var(--fg);padding:28px 22px 24px;box-sizing:border-box}
 .xmas-dlg[open]{display:grid;gap:16px}
+.xmas-dlg{--bg:#22170f;--fg:#f7ecd8;--muted:#d9c29a;--line:#5a4430;background:radial-gradient(ellipse at 70% 30%,#3a2613 0%,#1d140e 70%,#140e0a 100%);border-color:#d9ab5a}
 .xmas-dlg::backdrop{background:rgba(10,8,5,.7)}
 .xmas-dlg h3{font-size:1.5rem;padding-right:36px}
 .xmas-x{position:absolute;top:10px;right:12px;width:44px;height:44px;border:0;background:none;color:var(--muted);font-size:1.9rem;line-height:1;cursor:pointer}
