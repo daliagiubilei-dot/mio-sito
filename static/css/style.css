@@ -1327,6 +1327,8 @@ form.ask label.bk-priv input{width:auto;margin-top:3px}
 .xmas-pick{border:1px solid var(--gold);background:var(--gold);color:var(--onGold);border-radius:99px;padding:12px 22px;min-height:46px;font:600 .98rem var(--body);cursor:pointer}
 .xmas-quick.uno{grid-template-columns:1fr;max-width:380px}
 .xmas-card.uno{flex:0 1 620px;margin:0 auto}
+.xmas-out{font-size:.95rem;font-weight:600;color:var(--muted)}
+.xmas-video .xmas-out{margin-top:10px;text-align:center;color:#eadcc3}
 .xmas-promo{font-weight:600;color:var(--fg);line-height:1.45}
 .xmas-card.sel{border-color:var(--gold2);box-shadow:0 0 0 2px var(--gold2) inset}
 
