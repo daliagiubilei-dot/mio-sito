@@ -31,10 +31,11 @@ from models import (AeoPhrase, BlockedDay, Booking, Event, Lead, Post, PageSEO, 
                     upgrade_schema)
 from seed_data import seed_if_empty
 
-# Campagna di Natale: pagamento con il Pay by Link Plus di Nexi (valido fino al 10 gennaio 2027)
-NATALE_FINO = date(2027, 1, 10)
+# Campagna di Natale: 50 € fino al 6 gennaio compreso, poi il prezzo sale a 70 €.
+# Dal 7 la pagina si chiude da sola: il link Nexi incassa ancora 50 €, per i 70 € ne serve uno nuovo.
+NATALE_FINO = date(2027, 1, 6)
 NATALE_PAY_URL = "https://xpay.nexigroup.com/hpp/nexi/pbl/1921fe3b-0df8-4bef-98df-043fd070115b_934a6941"
-NATALE_VERSIONI = {"digitale": "Oroscopo evolutivo digitale – 50 €", "fisico": "Oroscopo evolutivo fisico (scatola regalo) – 80 €"}
+NATALE_VERSIONI = {"digitale": "Oroscopo evolutivo digitale – 50 €"}
 
 
 def natale_attivo():
@@ -464,7 +465,7 @@ def create_app():
                 error = "Hai inviato troppe richieste: riprova tra qualche minuto."
             elif not (form.get("nome", "").strip() and form.get("email", "").strip()
                       and form.get("consenso") and versione):
-                error = "Compila nome ed email, scegli la versione e acconsenti al trattamento dei dati."
+                error = "Compila nome ed email e acconsenti al trattamento dei dati."
             elif validators.check_email(form["email"].strip())[1]:
                 error = validators.check_email(form["email"].strip())[1]
             else:

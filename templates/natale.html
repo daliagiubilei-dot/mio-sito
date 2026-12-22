@@ -5,11 +5,10 @@
     <div class="xmas-txt">
       <h1>La chiave che aspettavi</h1>
       <p class="xmas-sub">Il regalo di Natale che parla all'anima: tema natale, oroscopo evolutivo e un colloquio con Dalia.</p>
-      <div class="xmas-quick">
-        <button type="button" class="xmas-qb" data-v="digitale"><span class="xmas-qk">Digitale</span><span class="xmas-qp">50 €</span><span class="xmas-qd">arriva subito per email</span><span class="xmas-qgo">Regala ora</span></button>
-        <button type="button" class="xmas-qb" data-v="fisico"><span class="xmas-qk">Scatola regalo</span><span class="xmas-qp">80 €</span><span class="xmas-qd">con portachiavi in argento + subito il digitale</span><span class="xmas-qgo">Regala ora</span></button>
+      <div class="xmas-quick uno">
+        <button type="button" class="xmas-qb" data-v="digitale"><span class="xmas-qk">Promozione di Natale</span><span class="xmas-qp">50&nbsp;€</span><span class="xmas-qd"><b>Fino al 6 gennaio. Dal 7 gennaio costerà 70&nbsp;€.</b><br>Digitale, arriva per email</span><span class="xmas-qgo">Regala ora</span></button>
       </div>
-      <p class="xmas-safe">Pagamento sicuro Nexi · offerta fino al {{ fino.day }} gennaio</p>
+      <p class="xmas-safe">Pagamento sicuro con Nexi</p>
     </div>
     <figure class="xmas-video">
       <video id="xmasVideo" src="{{ asset('video/natale-chiave.mp4') }}" poster="{{ asset('video/natale-chiave.jpg') }}" autoplay muted loop playsinline controls preload="metadata" aria-label="Una porta natalizia, una chiave che gira, i segni zodiacali di luce e la scatola regalo con il portachiavi Daliamae"></video>
@@ -37,28 +36,22 @@
 
 <section class="block xmas-buy" id="versioni">
   <div class="wrap">
-    <h2 class="xmas-center">Scegli la versione</h2>
+    <h2 class="xmas-center">Regala l'oroscopo evolutivo</h2>
     <form method="post" action="{{ url_for('natale') }}#versioni" class="xmas-form">
       <input type="hidden" name="csrf" value="{{ csrf_token() }}">
       <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="xmas-cards">
-        <div class="xmas-card{% if form.versione == 'digitale' %} sel{% endif %}" data-v="digitale">
-          <input type="radio" name="versione" value="digitale" required{% if form.versione == 'digitale' %} checked{% endif %}>
+        <div class="xmas-card uno">
+          <input type="hidden" name="versione" value="digitale">
           <span class="xmas-k">Oroscopo evolutivo digitale</span>
-          <span class="xmas-row"><span class="xmas-price">50 €</span><button type="button" class="xmas-pick">Vai al pagamento</button></span>
+          <span class="xmas-row"><span class="xmas-price">50&nbsp;€</span><button type="button" class="xmas-pick">Vai al pagamento</button></span>
+          <span class="xmas-promo">Promozione di Natale: 50&nbsp;€ fino al {{ fino.day }} gennaio. Dal 7 gennaio costerà 70&nbsp;€.</span>
           <span class="xmas-d">Arriva per email: un'immagine della scatola da aprire con un clic e, dentro, il video in cui Dalia spiega il regalo a chi lo riceve.</span>
-        </div>
-        <div class="xmas-card{% if form.versione == 'fisico' %} sel{% endif %}" data-v="fisico">
-          <input type="radio" name="versione" value="fisico" required{% if form.versione == 'fisico' %} checked{% endif %}>
-          <video class="xmas-kc" src="{{ asset('video/natale-portachiavi.mp4') }}" poster="{{ asset('video/natale-portachiavi.jpg') }}" autoplay muted loop playsinline preload="metadata" aria-label="La chiave che esce dalla scatola regalo e diventa il portachiavi Daliamae in argento"></video>
-          <span class="xmas-k">Oroscopo evolutivo fisico</span>
-          <span class="xmas-row"><span class="xmas-price">80 €</span><button type="button" class="xmas-pick">Vai al pagamento</button></span>
-          <span class="xmas-d">La scatola regalo da mettere sotto l'albero, con il portachiavi Daliamae in argento: la chiave con il fiore e il ciondolo del segno.</span>
         </div>
       </div>
       <dialog class="xmas-dlg" id="xmasDlg" aria-labelledby="xmasDlgT"{% if error %} data-open="1"{% endif %}>
         <button type="button" class="xmas-x" id="xmasClose" aria-label="Chiudi">×</button>
-        <h3 id="xmasDlgT">{% if form.versione == 'fisico' %}Oroscopo evolutivo fisico – 80 €{% else %}Oroscopo evolutivo digitale – 50 €{% endif %}</h3>
+        <h3 id="xmasDlgT">Oroscopo evolutivo digitale – 50&nbsp;€</h3>
         {% if error %}<p class="xmas-err" role="alert">{{ error }}</p>{% endif %}
         <p class="xmas-note">Lascia i tuoi recapiti e prosegui al pagamento sicuro Nexi.</p>
         <div class="xmas-3">
@@ -70,36 +63,20 @@
       </dialog>
     </form>
     <div class="xmas-steps">
-      <div><b>1. Scegli</b><span>Digitale o scatola regalo, e lasci nome ed email.</span></div>
-      <div><b>2. Paga con Nexi</b><span>Nella pagina sicura Nexi scegli l'importo. Per il fisico inserisci l'indirizzo di spedizione.</span></div>
-      <div><b>3. Il colloquio</b><span>Dentro il regalo chi lo riceve trova come registrarsi e fissare il colloquio con Dalia. Offerta valida fino al {{ fino.day }} gennaio.</span></div>
+      <div><b>1. Lascia i tuoi dati</b><span>Bastano nome ed email.</span></div>
+      <div><b>2. Paga con Nexi</b><span>Completi il pagamento di 50&nbsp;€ nella pagina sicura Nexi.</span></div>
+      <div><b>3. Il colloquio</b><span>Dentro il regalo chi lo riceve trova come registrarsi e fissare il colloquio con Dalia. Promozione a 50&nbsp;€ fino al {{ fino.day }} gennaio, poi 70&nbsp;€.</span></div>
     </div>
   </div>
 </section>
 <script>
 (function () {
-  var cards = document.querySelectorAll('.xmas-card'), dlg = document.getElementById('xmasDlg');
-  var title = document.getElementById('xmasDlgT');
-  var names = { digitale: 'Oroscopo evolutivo digitale – 50 €', fisico: 'Oroscopo evolutivo fisico – 80 €' };
-  function pick(card, open) {
-    cards.forEach(function (c) {
-      var on = c === card;
-      c.classList.toggle('sel', on);
-      c.querySelector('input').checked = on;
-          });
-    title.textContent = names[card.dataset.v];
-    if (open) {
-      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
-      var n = document.getElementById('x-nome'); if (n && !n.value) setTimeout(function () { n.focus(); }, 60);
-    }
+  var dlg = document.getElementById('xmasDlg');
+  function apri() {
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    var n = document.getElementById('x-nome'); if (n && !n.value) setTimeout(function () { n.focus(); }, 60);
   }
-  cards.forEach(function (c) {
-    c.addEventListener('click', function () { pick(c, true); });
-    if (c.classList.contains('sel')) pick(c, false);
-  });
-  document.querySelectorAll('.xmas-qb').forEach(function (b) {
-    b.addEventListener('click', function () { pick(document.querySelector('.xmas-card[data-v="' + b.dataset.v + '"]'), true); });
-  });
+  document.querySelectorAll('.xmas-card, .xmas-qb').forEach(function (b) { b.addEventListener('click', apri); });
   document.getElementById('xmasClose').addEventListener('click', function () { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); });
   dlg.addEventListener('click', function (e) { if (e.target === dlg && dlg.close) dlg.close(); });
   if (dlg.dataset.open && dlg.showModal) dlg.showModal();

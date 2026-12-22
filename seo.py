@@ -84,7 +84,7 @@ PAGE_DEFAULTS = {
         "operatrice olistica, oroscopo evolutivo, meditazione guidata, domande frequenti"),
     "natale": ("Regalo di Natale",
         "La chiave che aspettavi | Oroscopo evolutivo da regalare a Natale – Daliamae",
-        "Regala l'oroscopo evolutivo di Daliamae: tema natale, oroscopo evolutivo e colloquio con Dalia. Versione digitale 50 € o fisica con scatola regalo e portachiavi 80 €.",
+        "Regala l'oroscopo evolutivo di Daliamae: tema natale, oroscopo evolutivo e colloquio con Dalia. Promozione di Natale: 50 € fino al 6 gennaio, poi 70 €.",
         "regalo di Natale, oroscopo evolutivo regalo, tema natale regalo, regalo spirituale, Daliamae"),
     "contatti": ("Contatti",
         "Contatti | Primo colloquio con Dalia Giubilei – Daliamae",
