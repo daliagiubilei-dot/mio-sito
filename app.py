@@ -31,8 +31,8 @@ from models import (AeoPhrase, BlockedDay, Booking, Event, Lead, Post, PageSEO, 
                     upgrade_schema)
 from seed_data import seed_if_empty
 
-# Campagna di Natale: 50 € fino al 6 gennaio compreso, poi il prezzo sale a 70 €.
-# Dal 7 la pagina si chiude da sola: il link Nexi incassa ancora 50 €, per i 70 € ne serve uno nuovo.
+# Campagna di Natale: 50 € fino al 6 gennaio compreso, poi il prezzo sale a 80 €.
+# Dal 7 la pagina si chiude da sola: il link Nexi incassa ancora 50 €, per i 80 € ne serve uno nuovo.
 NATALE_FINO = date(2027, 1, 6)
 NATALE_PAY_URL = "https://xpay.nexigroup.com/hpp/nexi/pbl/1921fe3b-0df8-4bef-98df-043fd070115b_934a6941"
 NATALE_VERSIONI = {"digitale": "Oroscopo evolutivo digitale – 50 €"}
