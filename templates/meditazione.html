@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="med-top">
+  <figure class="med-img">
+    <img src="{{ asset('img/meditazione/scintilla.jpg') }}" srcset="{{ asset('img/meditazione/scintilla-600.jpg') }} 600w, {{ asset('img/meditazione/scintilla.jpg') }} 1080w" sizes="(max-width:760px) 100vw, 560px" alt="Una donna in abito bianco, sotto la luna piena, abbraccia un bambino fatto di luce dorata e scintille" fetchpriority="high">
+    <figcaption class="med-cap">
+      <p class="label">Meditazione guidata · online su Google Meet · gratuita</p>
+      <h1>Abbracciare la scintilla</h1>
+      <p class="med-sub">Meditazione per accudire il tuo io bambino</p>
+    </figcaption>
+    <div class="med-bot">
+      <p class="med-when"><b>Domenica 10 gennaio, ore 21</b><span>Online su Google Meet · gratuita</span></p>
+      <a class="btn primary med-go" href="#iscriviti">Iscriviti gratis</a>
+    </div>
+  </figure>
+  <div class="wrap med-info">
+    <p class="med-lead">Mani sul cuore, tre respiri. Lascia andare il peso e fai spazio alla parte più tenera di te, quella che aspetta ancora di essere accudita.</p>
+  </div>
+</section>
+
+<section class="block xmas-about">
+  <div class="wrap med-2">
+    <figure class="xmas-video med-vid">
+      <video src="{{ asset('video/meditazione-io-bambino.mp4') }}" poster="{{ asset('video/meditazione-io-bambino.jpg') }}" muted loop playsinline controls preload="metadata" aria-label="Una donna in abito bianco sotto la luna piena porta le mani al cuore, apre le braccia e si abbraccia; poi davanti a uno specchio incontra la bambina che è stata"></video>
+    </figure>
+    <div class="xmas-2">
+      <div>
+        <h2>Cosa vivrai</h2>
+        <p>Un momento per fermarti, respirare e tornare a te. Ti guido con la voce, passo dopo passo, a incontrare il bambino che vive in te: per accoglierlo, prenderti cura di lui e fargli sentire che adesso ci sei tu.</p>
+      </div>
+      <div>
+        <h2>Come funziona</h2>
+        <ul>
+          <li><b>Domenica 10 gennaio alle 21</b>, online</li>
+          <li><b>Gratuita</b>: basta iscriversi</li>
+          <li>Su <b>Google Meet</b>: ti arriva per email il link per collegarti</li>
+          <li>Ti serve solo un posto tranquillo e, se vuoi, una coperta</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block xmas-buy" id="iscriviti">
+  <div class="wrap">
+    <h2 class="xmas-center">Iscriviti alla meditazione</h2>
+    {% if sent %}
+    <p class="med-ok" role="status">Grazie! Sei iscritta/o. Qualche giorno prima ti mando per email il link di Google Meet per collegarti. Ci vediamo domenica 10 gennaio alle 21.</p>
+    {% else %}
+    <form method="post" action="{{ url_for('meditazione') }}#iscriviti" class="med-form">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      {% if error %}<p class="xmas-err" role="alert">{{ error }}</p>{% endif %}
+      <div class="xmas-3">
+        <div><label for="m-nome">Nome</label><input id="m-nome" name="nome" required maxlength="120" autocomplete="given-name" value="{{ form.nome or '' }}"></div>
+        <div><label for="m-email">Email</label><input id="m-email" name="email" type="email" required maxlength="200" autocomplete="email" value="{{ form.email or '' }}"></div>
+      </div>
+      <label class="xmas-priv"><input type="checkbox" name="consenso" value="1" required> Acconsento al trattamento dei miei dati per ricevere il link della meditazione da Dalia.</label>
+      <button class="btn primary" type="submit">Iscriviti gratis</button>
+    </form>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1431,3 +1431,23 @@ form.ask label.bk-priv input{width:auto;margin-top:3px}
 .promo-t{font:400 1.3rem/1.2 var(--display)}
 .ct-fit .promo-t{font-size:1.1rem}
 .xmas-self{color:#eadcc3;font-size:.98rem;line-height:1.45;max-width:380px}
+
+/* Meditazione io bambino */
+.med-top{background:#0d1530;color:#f7ecd8}
+.med-img{position:relative;margin:0 auto;max-width:560px}
+.med-img img{width:100%;aspect-ratio:4/5;max-height:calc(100svh - 84px);object-fit:cover;object-position:50% 40%;display:block}
+.med-bot{position:absolute;inset:auto 0 0 0;padding:60px 20px 20px;display:grid;gap:10px;justify-items:center;text-align:center;background:linear-gradient(#0d153000,#0d1530e6 55%)}
+.med-bot .med-when b{text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.med-cap{position:absolute;inset:0 0 auto 0;padding:22px 20px 60px;text-align:center;background:linear-gradient(#0d1530cc,#0d153000)}
+.med-cap .label{color:#e8d6a6;font-size:.78rem}
+.med-cap h1{font-size:clamp(2.3rem,9vw,3.4rem);line-height:1.05;color:#fff6e3;margin:8px 0 6px;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.med-sub{color:#f2e4c4;font-size:1.05rem;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.med-info{display:grid;gap:14px;justify-items:center;text-align:center;padding:18px 20px 30px;max-width:560px;box-sizing:border-box}
+.med-when{display:grid;gap:2px;font-size:1.2rem}
+.med-when span{font-size:.95rem;color:#d9c9a0}
+.med-lead{color:#e6dcc6;max-width:30rem}
+.med-vid{grid-area:auto;align-self:start}
+.med-2{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:32px;align-items:start}
+@media (max-width:760px){.med-2{grid-template-columns:minmax(0,1fr)}.med-vid{max-width:300px;justify-self:center;width:100%}}
+.med-form{max-width:560px;margin:0 auto;display:grid;gap:16px;padding:24px 22px;border:1px solid var(--line);border-radius:20px;background:var(--bg2)}
+.med-ok{max-width:560px;margin:0 auto;text-align:center;font-size:1.1rem;padding:22px;border:1px solid var(--gold);border-radius:20px}

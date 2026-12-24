@@ -449,6 +449,35 @@ def create_app():
             return
         threading.Thread(target=mailer.send_lead_email, args=(lead,), daemon=True).start()
 
+    # ------------------------------------------------------------------ Meditazione io bambino (10 gennaio)
+    @app.route("/meditazione-io-bambino", methods=["GET", "POST"])
+    def meditazione():
+        form, error = {}, None
+        if request.method == "POST":
+            form = request.form
+            ip = request.remote_addr or "?"
+            if form.get("website"):                      # campo trappola per i bot
+                return redirect(url_for("meditazione", iscritto=1) + "#iscriviti")
+            if too_many("med:" + ip, limit=5):
+                error = "Hai inviato troppe richieste: riprova tra qualche minuto."
+            elif not (form.get("nome", "").strip() and form.get("email", "").strip() and form.get("consenso")):
+                error = "Compila nome ed email e acconsenti al trattamento dei dati."
+            elif validators.check_email(form["email"].strip())[1]:
+                error = validators.check_email(form["email"].strip())[1]
+            else:
+                lead = Lead(name=form["nome"].strip()[:120], contact=form["email"].strip().lower()[:200],
+                            interest="Meditazione io bambino 10 gennaio",
+                            message="Iscrizione alla meditazione guidata online gratuita di domenica 10 gennaio "
+                                    "alle 21 (Abbracciare la scintilla, su Google Meet). Mandale il link per collegarsi.",
+                            consent=True)
+                db.session.add(lead)
+                db.session.commit()
+                notify(lead)
+                return redirect(url_for("meditazione", iscritto=1) + "#iscriviti")
+        return render("meditazione.html", "meditazione-io-bambino", crumb="Abbracciare la scintilla", form=form,
+                      error=error, sent=bool(request.args.get("iscritto")),
+                      meta_over={"image": base_url() + url_for("static", filename="img/meditazione/scintilla.jpg")})
+
     # ------------------------------------------------------------------ Natale: la chiave che aspettavi
     @app.route("/natale", methods=["GET", "POST"])
     def natale():
@@ -616,6 +645,8 @@ def create_app():
             urls.append(("/" + slug, None))
         if natale_attivo():
             urls.append(("/natale", None))
+        if datetime.utcnow() < datetime(2027, 1, 11):
+            urls.append(("/meditazione-io-bambino", None))
         urls += [("/percorsi/" + s, None) for s in SERVICES]
         urls += [("/video-social/" + se.slug, None) for se, n in _series_list()]
         for p in Post.query.filter_by(published=True).all():
