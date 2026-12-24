@@ -16,6 +16,7 @@
         </div>
         {% if sent %}<p class="ok" role="status">Grazie! Ho ricevuto la tua richiesta: ti ricontatto al più presto.</p>{% endif %}
         {% if error %}<p class="ok" role="alert" style="color:#e9a39a">{{ error }}</p>{% endif %}
+        {% if form.pratica == "Oroscopo evolutivo" and not sent %}{% include "partials/promo_oroscopo.html" %}{% endif %}
         <form class="ask" method="post" action="{{ url_for('contatti') }}">
           <input type="hidden" name="csrf" value="{{ csrf_token() }}">
           <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">

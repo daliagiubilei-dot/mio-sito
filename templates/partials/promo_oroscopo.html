@@ -1,0 +1,10 @@
+{# Promozione di Natale sull'oroscopo evolutivo: sparisce da sola quando finisce (NATALE_FINO in app.py) #}
+{% if natale_attivo %}
+<a class="promo-box" href="{{ url_for('natale') }}">
+  <span class="promo-k">Promozione di Natale</span>
+  <span class="promo-t">Regala o regalati l'oroscopo evolutivo</span>
+  <span class="promo-p"><b>50&nbsp;€</b> fino al 6 gennaio, poi 80&nbsp;€</span>
+  <span class="promo-d">Tema natale, oroscopo evolutivo e colloquio personale con Dalia.</span>
+  <span class="promo-go">Scopri la promozione &rarr;</span>
+</a>
+{% endif %}

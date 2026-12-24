@@ -1411,3 +1411,19 @@ form.ask label.bk-priv input{width:auto;margin-top:3px}
 @keyframes xmasSpin{from{rotate:0deg}to{rotate:360deg}}
 @keyframes xmasBob{0%,100%{translate:0 0}50%{translate:0 8px}}
 @media (prefers-reduced-motion:reduce){.brand-name.xmas-script,.brand-name.xmas-script small,.xmas-doodle-tree,.xmas-flake{animation:none!important}.xmas-doodle-tree use,.xmas-doodle-heart use{animation:none;stroke-dashoffset:0}}
+
+/* ---------- Riquadro della promozione (pagina Oroscopo evolutivo e Contatti) ---------- */
+.promo-box{display:grid;gap:6px;max-width:460px;margin:0 0 20px;padding:16px 18px;border:1px solid #d9ab5a;border-radius:16px;background:radial-gradient(ellipse at 70% 30%,#3a2613 0%,#1d140e 80%);color:#f7ecd8;text-decoration:none}
+.promo-box:hover,.promo-box:focus-visible{border-color:#f0cd86}
+.promo-k{font:400 1.05rem/1.1 var(--label);letter-spacing:.08em;color:#d9c29a}
+.promo-p{font-size:1.05rem;line-height:1.3}
+.promo-p b{font:400 1.9rem/1 var(--display);margin-right:4px}
+.promo-d{font-size:.92rem;line-height:1.45;color:#eadcc3}
+.promo-go{font-weight:700;color:#d9ab5a}
+/* nel modulo Contatti: più compatto, e la scheda si allunga invece di tagliare il pulsante di invio */
+.ct-fit .promo-box{max-width:none;gap:2px;margin:0;padding:10px 14px}
+.ct-fit .promo-p b{font-size:1.4rem}
+.ct-fit .promo-d{display:none}
+.ct-fit:has(.promo-box){height:auto;max-height:none}
+.promo-t{font:400 1.3rem/1.2 var(--display)}
+.ct-fit .promo-t{font-size:1.1rem}
