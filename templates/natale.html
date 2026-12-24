@@ -6,8 +6,9 @@
       <h1>La chiave che aspettavi</h1>
       <p class="xmas-sub">Il regalo di Natale che parla all'anima: tema natale, oroscopo evolutivo e un colloquio con Dalia.</p>
       <div class="xmas-quick uno">
-        <button type="button" class="xmas-qb" data-v="digitale"><span class="xmas-qk">Promozione di Natale</span><span class="xmas-qp">50&nbsp;€</span><span class="xmas-qd"><b>Fino al 6 gennaio. Dal 7 gennaio lo stesso regalo costerà 80&nbsp;€.</b><br>Digitale, arriva per email</span><span class="xmas-qgo">Regala ora</span></button>
+        <button type="button" class="xmas-qb" data-v="digitale"><span class="xmas-qk">Promozione di Natale</span><span class="xmas-qp">50&nbsp;€</span><span class="xmas-qd"><b>Fino al 6 gennaio. Dal 7 gennaio lo stesso regalo costerà 80&nbsp;€.</b><br>Digitale, arriva per email</span><span class="xmas-qgo">Acquista ora</span></button>
       </div>
+      <p class="xmas-self"><b>È per te?</b> Dopo l'acquisto fissi direttamente il tuo colloquio con Dalia.</p>
       <p class="xmas-safe">Pagamento sicuro con Nexi</p>
     </div>
     <figure class="xmas-video">
@@ -37,7 +38,7 @@
 
 <section class="block xmas-buy" id="versioni">
   <div class="wrap">
-    <h2 class="xmas-center">Regala l'oroscopo evolutivo</h2>
+    <h2 class="xmas-center">Regala o regalati l'oroscopo evolutivo</h2>
     <form method="post" action="{{ url_for('natale') }}#versioni" class="xmas-form">
       <input type="hidden" name="csrf" value="{{ csrf_token() }}">
       <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -48,6 +49,7 @@
           <span class="xmas-row"><span class="xmas-price">50&nbsp;€</span><button type="button" class="xmas-pick">Vai al pagamento</button></span>
           <span class="xmas-promo">Promozione di Natale: 50&nbsp;€ fino al {{ fino.day }} gennaio. Dal 7 gennaio lo stesso regalo costerà 80&nbsp;€.</span>
           <span class="xmas-d">Arriva per email: un'immagine della scatola da aprire con un clic e, dentro, il video in cui Dalia spiega il regalo a chi lo riceve.</span>
+          <span class="xmas-d"><b>È per te?</b> Dopo l'acquisto fissi direttamente il tuo colloquio con Dalia.</span>
           <span class="xmas-out">Regalo fisico con portachiavi: esaurito.</span>
         </div>
       </div>
