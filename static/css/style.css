@@ -1452,3 +1452,7 @@ form.ask label.bk-priv input{width:auto;margin-top:3px}
 .med-form{max-width:560px;margin:0 auto;display:grid;gap:16px;padding:24px 22px;border:1px solid var(--line);border-radius:20px;background:var(--bg2)}
 .med-ok{max-width:560px;margin:0 auto;text-align:center;font-size:1.1rem;padding:22px;border:1px solid var(--gold);border-radius:20px}
 .med-note{max-width:560px;margin:-6px auto 18px;text-align:center;color:var(--muted)}
+.med-wa{max-width:560px;margin:22px auto 0;display:grid;gap:10px;justify-items:center;text-align:center}
+.med-wa p{margin:0;color:var(--muted)}
+.med-wa-btn{background:#1f8f4e;color:#fff;border:0;border-radius:999px;padding:14px 26px;font-weight:600;text-decoration:none;min-height:44px}
+.med-wa-btn:hover{background:#18763f;color:#fff}

@@ -36,6 +36,10 @@
       <label class="xmas-priv"><input type="checkbox" name="consenso" value="1" required> Acconsento al trattamento dei miei dati per ricevere il link della meditazione da Dalia.</label>
       <button class="btn primary" type="submit">Iscriviti gratis</button>
     </form>
+    <div class="med-wa">
+      <p>Preferisci WhatsApp? Scrivimi e ti iscrivo io.</p>
+      <a class="btn med-wa-btn" href="https://wa.me/{{ site.phone_intl|replace('+','') }}?text={{ 'ABBRACCIO 🤍 Vorrei partecipare alla meditazione «Abbracciare la scintilla» di domenica 10 gennaio alle 21.'|urlencode }}" target="_blank" rel="noopener">Iscriviti su WhatsApp</a>
+    </div>
     {% endif %}
   </div>
 </section>
