@@ -360,6 +360,9 @@ a.post-card:hover{border-color:var(--gold)}
 .post-cover figcaption{margin-top:10px;font-size:.88rem;line-height:1.55;color:var(--muted)}
 .post-cover img{object-fit:cover}
 .post-body a{color:var(--gold2);text-decoration:underline;text-underline-offset:3px}
+.post-fig{margin:1.6em 0 2em}
+.post-fig img{display:block;width:100%;height:auto;border-radius:8px}
+.post-fig figcaption{margin-top:10px;font-size:.88rem;line-height:1.55;color:var(--muted)}
 .post-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:2em 0}
 .post-pair img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
 .post-pair figcaption{grid-column:1/-1;font-size:.88rem;line-height:1.55;color:var(--muted)}

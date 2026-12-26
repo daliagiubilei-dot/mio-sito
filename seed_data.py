@@ -57,6 +57,7 @@ def seed_if_empty():
     _update_descrizioni_corte()
     _add_pagina_prenota()
     _link_colloquio_blog()
+    _immagini_cupiello()
 
 
 # ---------------------------------------------------------------- articoli aggiunti dal codice
@@ -736,6 +737,53 @@ def _link_colloquio_blog():
         for row in Post.query.all():
             if row.body_html and COLLOQUIO_LINK_OLD in row.body_html:
                 row.body_html = row.body_html.replace(COLLOQUIO_LINK_OLD, COLLOQUIO_LINK_NEW)
+        db.session.commit()
+    except Exception:
+        db.session.rollback()
+
+
+# ---------------------------------------------------------------- articolo su casa Cupiello: quattro immagini nel testo
+# Inserisce una sola volta le immagini vicino ai titoli. Se Dalia ha cambiato o tolto un titolo dal pannello, quel punto viene saltato.
+def _fig(name, alt, caption):
+    return ('<figure class="post-fig">\n  <img src="/static/img/blog/%s" alt="%s" loading="lazy" width="1400" height="787">\n'
+            '  <figcaption>%s</figcaption>\n</figure>' % (name, alt, caption))
+
+
+CUPIELLO_FIGURE = [       # (testo di riferimento, immagine, True = dopo il testo / False = prima)
+    ("<h2>Atto secondo: le due lettere</h2>",
+     _fig("cupiello-atto-secondo-lettere.jpg",
+          "Acquerello: sul tavolo una letterina di Natale con le stelline copre una busta sigillata, accanto a una candela e ai Re Magi",
+          "La forma sopra, la sostanza sotto."), True),
+    ("<h3>I Re Magi</h3>",
+     _fig("cupiello-re-magi.jpg",
+          "Acquerello: l'uomo di cartone con una corona dorata accanto ai tre Re Magi, davanti al presepe",
+          "Per una sera ne indossa i panni."), True),
+    ("<h2>Atto terzo: il rifugio</h2>",
+     _fig("cupiello-atto-terzo-rifugio.jpg",
+          "Acquerello: di notte l'uomo di cartone è piccolo come il pastore, davanti alla capanna illuminata",
+          "Piccolo come i suoi pastori, davanti alla mangiatoia."), True),
+    ("<p>Non guardare il dito, destinazione Luna.</p>",
+     _fig("cupiello-luna.jpg",
+          "Acquerello: dalla finestra la luna piena e una stella sul Vesuvio e sui tetti di Napoli",
+          "Il cielo sopra casa Cupiello."), False),
+]
+
+
+def _con_immagini_cupiello(body):
+    for anchor, fig, after in CUPIELLO_FIGURE:
+        if body.count(anchor) == 1 and fig not in body:
+            body = body.replace(anchor, anchor + "\n\n" + fig if after else fig + "\n\n" + anchor)
+    return body
+
+
+def _immagini_cupiello():
+    try:
+        if not _first_time("immagini_cupiello"):
+            return
+        from models import Post
+        row = Post.query.filter_by(slug="natale-in-casa-cupiello-significato").first()
+        if row and row.body_html:
+            row.body_html = _con_immagini_cupiello(row.body_html)
         db.session.commit()
     except Exception:
         db.session.rollback()
