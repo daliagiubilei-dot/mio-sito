@@ -344,6 +344,8 @@ a.post-card:hover{border-color:var(--gold)}
 .post-lead{font-size:1.25rem;line-height:1.6;color:var(--muted);margin-top:20px}
 .post-body{padding-block:20px 56px}
 .post-body h2{font-size:1.6rem;margin:2.2em 0 .6em}
+.post-body h3{font-size:1.3rem;margin:1.8em 0 .5em}
+.post-body ul{padding-left:1.3em;margin:0 0 1.2em}
 .post-body p{margin-bottom:1.15em;line-height:1.8}
 .post-body blockquote{margin:1.9em 0;padding:4px 0 4px 22px;border-left:2px solid var(--gold);font:italic 400 1.4rem/1.5 var(--display);color:var(--fg)}
 .post-body ol{padding-left:1.3em;margin:0 0 1.2em}

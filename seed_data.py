@@ -134,6 +134,146 @@ Perché hai nascosto il tuo talento.</p>
 <p>▶️ Guarda il video di questa riflessione nella serie <a href="/video-social/pillole-per-l-anima">Pillole per l'anima</a>.</p>
 """
 
+CUPIELLO_BODY = """
+<p>“Te piace ’o presepe?”</p>
+
+<p>Luca Cupiello lo chiede a suo figlio per tutta la commedia. Sembra la domanda buffa di un uomo fissato con il sughero e la colla. In realtà sta chiedendo un'altra cosa: ti piace il mondo come lo vedo io? C'è posto per me, nel tuo?</p>
+
+<p><em>Natale in casa Cupiello</em> debutta a Napoli il 25 dicembre 1931. Si ride molto, eppure Eduardo diceva del terzo atto che era “pieno di amarezza dolorosa”, e raccontava di avere conosciuto davvero quella famiglia, che portava un altro cognome.</p>
+
+<p>Quella che segue è la mia lettura. Eduardo racconta una casa di Napoli. Io, in quella casa, ci vedo tutti noi.</p>
+
+<h2>Che brutta gente, in questa casa</h2>
+
+<p>“Che brutta gente, nemiche del proprio sangue.” Lo dice Luca, nella versione televisiva del 1977. Si sente circondato: chi non ama il suo presepe gli è contro.</p>
+
+<p>E a guardarli da fuori, verrebbe da dargli ragione.</p>
+
+<ul>
+  <li>✨ <strong>Luca</strong> è l'anima bambina: immagina un mondo in armonia, ma non sa ancora guardare l'ombra.</li>
+  <li>🌍 <strong>Concetta</strong> è la terra: regge tutto, sa tutto e tace per proteggere. Nel nome porta l'Immacolata Concezione: è la madre che accoglie, anche quando nessuno accoglie lei.</li>
+  <li>🔥 <strong>Ninuccia</strong> è il desiderio che rompe la forma: vuole lasciare il marito per l'uomo che ama.</li>
+  <li>⚖️ <strong>Nicolino e Vittorio</strong> sono i due poli che la dividono: il dovere e la passione.</li>
+  <li>🪞 <strong>Tommasino</strong> è il “no” che ci fa da specchio: rifiuta il presepe, ma vuole essere visto.</li>
+</ul>
+
+<p>Non c'è un colpevole, in casa Cupiello. Ci sono persone che si vogliono bene e non riescono a dirsi la verità.</p>
+
+<p>Quante volte siamo stati noi i nemici del nostro sangue? Non per cattiveria. Per paura, per silenzio, per non voler vedere.</p>
+
+<h2>Atto primo: il sonno</h2>
+
+<p>La commedia si apre con un risveglio. Fa freddo, è presto, e Concetta cerca di tirare giù dal letto il marito. Luca apre gli occhi, ma si sveglia solo a metà: il suo primo pensiero è il presepe.</p>
+
+<p>Intorno a lui la casa si muove in un'altra direzione. Tommasino ripete che il presepe non gli piace. Concetta ascolta, e non dice niente. Ninuccia arriva sconvolta: vuole lasciare il marito Nicolino per Vittorio, l'uomo che ama, e lo ha scritto in una lettera.</p>
+
+<p>Concetta riesce a fermarla e a farsi dare quel foglio. Poi, disperata, chiede aiuto alla Madonna. E sviene.</p>
+
+<p>Nello svenimento la lettera le cade. La trova Luca che, senza sapere nulla, la consegna proprio a Nicolino.</p>
+
+<p>Sembra una disgrazia. E se fosse la risposta?</p>
+
+<p>Concetta chiede aiuto, e l'aiuto arriva nel modo che lei temeva di più. Finché è cosciente, stringe il segreto e tiene insieme tutto. Quando si abbandona, la mano si apre. Come se il divino stesse liberando quella famiglia da ciò che la teneva prigioniera: i ruoli da recitare, la gente che sparla, un matrimonio fatto per interesse.</p>
+
+<p>A volte preghiamo perché tutto resti in piedi. E la grazia arriva facendo cadere qualcosa. Ma ha un prezzo, e lo pagherà Luca.</p>
+
+<p>Eppure è proprio lui a portarla. Per tutta la commedia sistema i pastori nel presepe, e non si accorge di essere uno di loro.</p>
+
+<p>Il pastore è l'uomo semplice che accorre alla mangiatoia. Non ha studiato le stelle come i Magi, non sa spiegare che cosa sta succedendo. Va, e porta quello che ha tra le mani. Luca ha tra le mani una lettera, e la consegna.</p>
+
+<p>È il gesto di chi si affida: sia fatta la tua volontà.</p>
+
+<p>C'è in Luca una fiducia primordiale, quella del bambino che si lascia portare in braccio e non chiede dove si va. È la sua fragilità, perché non vede il pericolo. Ed è la sua grandezza, perché non smette mai di credere che ci sia un posto per tutti.</p>
+
+<p>Ciò che nascondiamo trova sempre una strada verso la luce. E spesso usa le mani di chi non se ne accorge.</p>
+
+<p>Nella confusione anche il presepe si rompe. Luca lo guarda, distrutto, e si rimette a costruirlo da capo. Non chiede che cosa sia successo alla sua famiglia. Aggiusta il cartone.</p>
+
+<h2>Atto secondo: le due lettere</h2>
+
+<p>È la Vigilia. In cucina il capitone scappa, e Concetta si fa male nel rincorrerlo. È una scena comica, ma racconta già tutto: qualcosa di vivo e sfuggente non vuole più restare dove lo hanno messo.</p>
+
+<p>Poi c'è la letterina di Natale. Tommasino l'ha scritta per la mamma, e zio Pasqualino pretende di essere nominato tra le persone a cui si augura la salute. Ne nasce una discussione accanita, come se fosse la cosa più importante del mondo.</p>
+
+<p>Intanto l'altra lettera, quella vera, sta già spezzando la casa.</p>
+
+<h3>La forma e la sostanza</h3>
+
+<p>Una lettera è la forma, l'altra è la sostanza. Ci si accapiglia sulla prima per non guardare la seconda.</p>
+
+<p>Lo facciamo anche noi. Quante volte discutiamo di come una cosa è stata detta, per non ascoltare che cosa ci stavano dicendo? Quante volte curiamo la tavola, il regalo, la fotografia, e non chiediamo a chi ci siede accanto come sta?</p>
+
+<h3>Vittorio Elia, lo specchio scomodo</h3>
+
+<p>In casa c'è anche Vittorio. Luca, orgoglioso, gli mostra il presepe e le statuine nuove dei Re Magi. Vittorio gli fa i complimenti, ma con ironia. Luca capisce di essere preso in giro, e rimette i Re Magi nel pacchetto.</p>
+
+<p>Vede chi ride del suo presepe. Non vede chi gli sta cambiando la casa. Anzi, è lui stesso a trattenerlo a cena e a presentarlo a Nicolino.</p>
+
+<p>Ma anche Vittorio recita una parte. Ride dell'illusione di Luca, e intanto porta un segreto. Chi deride il sogno di un altro non è per questo più sveglio.</p>
+
+<p>E poi c'è il suo nome, che nella commedia viene ripetuto più volte: Elia. Come il profeta del fuoco, quello che sale al cielo su un carro in fiamme e che, nella tradizione, arriva prima, a preparare la strada. Vittorio, invece, porta dentro la parola vittoria.</p>
+
+<p>Un fuoco che vince. Ninuccia è il desiderio, lui è la scintilla. Entra in casa Cupiello come un ospite qualunque, e da quel momento niente può più restare fermo come una statuina del presepe.</p>
+
+<p>Non è lui a distruggere quella casa. È lui che la scuote, e fa cadere ciò che stava in piedi solo per finta.</p>
+
+<h3>I Re Magi</h3>
+
+<p>I due uomini si scontrano ed escono per affrontarsi. Concetta resta lì, distrutta.</p>
+
+<p>E in quel momento i Re Magi tornano. Questa volta non sono statuine: sono Luca, Tommasino e zio Pasqualino, travestiti, con i doni per lei. Cantano “Tu scendi dalle stelle” e si inginocchiano.</p>
+
+<p>È una scena di una tristezza infinita. Nella stessa stanza ci sono due mondi: uno di cartone, dove è ancora Natale, e uno vero, dove tutto è appena crollato. Loro sono ancora nel presepe. Lei no. Lei sa.</p>
+
+<p>Nel primo atto Concetta aveva chiesto aiuto alla Madonna. Ora i Magi si inginocchiano davanti a lei, come davanti alla madre nella capanna. Il suo nome lo diceva già, dall'inizio.</p>
+
+<p>Ha cercato il sacro in alto, e il sacro era già lì, in una donna stanca che ama e che soffre. Loro si inginocchiano per gioco, e senza saperlo compiono il gesto più giusto.</p>
+
+<p>I Magi sono quelli che escono, che lasciano tutto per cercare la luce. Luca non è uno di loro. Forse vorrebbe esserlo, e per una sera ne indossa i panni. Ma resta un pastore: la verità è lì, ha il volto di Concetta, e lui non la riconosce.</p>
+
+<h2>Atto terzo: il rifugio</h2>
+
+<p>La realtà bussa troppo forte, e Luca cade malato. Come se il corpo scegliesse per lui: non affrontare ciò che è fuori, restare dentro.</p>
+
+<p>Lo ritroviamo a letto, con la mente ormai altrove. Aspetta Nicolino, e quando entra Vittorio lo scambia per lui. Gli prende la mano e la unisce a quella di Ninuccia. In quel gesto tocca la verità che non ha voluto guardare.</p>
+
+<p>Intanto la casa si è riempita. Vicini, conoscenti, gente mai vista prima. Chi per affetto, chi per curiosità.</p>
+
+<p>È la gente che guarda e che sparla. Adesso è entrata, e non c'è più niente da nascondere.</p>
+
+<p>Luca non la sente. Non sappiamo se è pace, o se è solo lontano.</p>
+
+<p>Ma quella stanza, a guardarla bene, è un presepe: un letto al posto della mangiatoia, e tutti intorno. Quello di cartone lo aveva costruito lui. Questo, vivo, si è fatto da solo.</p>
+
+<p>Poi chiede ancora una volta a suo figlio: “Te piace ’o presepe?”</p>
+
+<p>E Tommasino, finalmente, risponde: “Sì.”</p>
+
+<p>Quel sì non è per il presepe. È per suo padre. Tommasino, che sembrava pensare solo a sé, esce da sé stesso per amore. Il cammino che Luca ha soltanto sognato, lo compie lui.</p>
+
+<p>E Luca se ne va così, guardando un presepe immenso che vede solo lui.</p>
+
+<p>O forse, finalmente, il pastore è arrivato alla mangiatoia.</p>
+
+<h2>Una domanda per te</h2>
+
+<p>Il presepe fuori è lo specchio di quello dentro. Non c'è niente di male nel costruirlo: abbiamo tutti bisogno di un luogo dove le cose stiano al loro posto. La domanda è se lo usiamo per cercare la luce, o per non vedere.</p>
+
+<p>Prova a prenderti un momento di silenzio, in questi giorni di festa, e chiediti:</p>
+
+<ul>
+  <li>Di quale lettera sto discutendo, per non aprire l'altra?</li>
+  <li>Chi, accanto a me, sa e tace?</li>
+  <li>A chi potrei dire, oggi, un sì che non riguarda il presepe?</li>
+</ul>
+
+<p>Non guardare il dito, destinazione Luna.</p>
+
+<p><em>Dalia, Daliamae</em></p>
+
+<p><strong>P.S.</strong> I giapponesi hanno una parola, <em>amae</em>: il desiderio di essere accolti e amati con fiducia. È la parola che porto nel nome Daliamae. Ed è quello che Luca chiede a suo figlio, ogni volta che gli domanda: “Te piace ’o presepe?”</p>
+"""
+
 POSTS = [
     dict(
         slug="crisi-vera-bussola",
@@ -179,6 +319,22 @@ POSTS = [
         meta_title="Non guardare il dito, destinazione Luna – La parabola dei talenti | Daliamae",
         meta_description="La parabola dei talenti riletta per la crescita personale: il tuo talento ti è stato affidato, è sacro e va onorato. Non nasconderlo per paura.",
         keywords="parabola dei talenti, significato parabola dei talenti, talento, non nascondere il tuo talento, crescita personale, crescita spirituale, paura, autenticità, Daliamae",
+    ),
+    dict(
+        slug="natale-in-casa-cupiello-significato",
+        title="Te piace ’o presepe? Le due lettere di casa Cupiello",
+        category="Crescita personale",
+        excerpt="Luca, Concetta e un presepe di cartone: una lettura simbolica di Natale in casa Cupiello, tra ciò che mostriamo e ciò che non vogliamo vedere.",
+        lead="Un viaggio nei tre atti di Eduardo, tra ciò che mostriamo e ciò che non vogliamo vedere.",
+        body_html=CUPIELLO_BODY.strip(),
+        cover="img/blog/natale-in-casa-cupiello-presepe.jpg",
+        cover_alt="Illustrazione ad acquerello ispirata a Natale in casa Cupiello: un uomo di cartone accanto al presepe, con il pastore, i Re Magi e due lettere",
+        cover_caption="Luca, ancora nel presepe.",
+        published_at=date(2026, 12, 26),
+        reading_min=8,
+        meta_title="Natale in casa Cupiello: significato e personaggi – Daliamae",
+        meta_description="Il significato di Natale in casa Cupiello in una lettura simbolica: i tre atti, le due lettere, i Re Magi e ciò che non vogliamo vedere.",
+        keywords="Natale in casa Cupiello, significato Natale in casa Cupiello, personaggi Natale in casa Cupiello, Eduardo De Filippo, te piace o presepe, Luca Cupiello, simbolismo, presepe, amae, crescita personale, Daliamae",
     ),
 ]
 
